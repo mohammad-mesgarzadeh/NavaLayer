@@ -11,7 +11,7 @@
       },
       "work": {
         "title": "Work",
-        "description": "Selected web design, UI/UX, frontend, and software engineering case studies from NavaLayer. Project entries are placeholders until real work is published."
+        "description": "Selected web design, UI/UX, frontend, and full-stack work from NavaLayer. Project entries are clearly labeled placeholders until real work is published."
       },
       "services": {
         "title": "Services",
@@ -102,6 +102,7 @@
   },
   "Projects": {
     "placeholderBadge": "Placeholder case study",
+    "stackLabel": "Tech stack",
     "items": {
       "placeholder-01": {
         "title": "Placeholder Project 01",
@@ -133,7 +134,7 @@
       },
       "placeholder-04": {
         "title": "Placeholder Project 04",
-        "category": "Software Engineering · Placeholder",
+        "category": "Full-Stack Development · Placeholder",
         "summary": "A placeholder slot for a full-stack product or platform. Replace this copy with a real software project.",
         "overview": "This placeholder entry shows how a software engineering case study will read. No real system, client, or outcome is represented.",
         "approach": "Explain the technical constraints, architecture, integrations, and trade-offs behind a future project.",
@@ -226,10 +227,35 @@
   },
   "Pages": {
     "work": {
-      "eyebrow": "Portfolio",
-      "title": "Selected work, clearly labeled.",
-      "description": "The case studies below are placeholders that demonstrate how real projects will be presented. Each one will be replaced with an actual project, process, and outcome.",
-      "placeholderNotice": "All projects in this section are placeholder case studies."
+      "eyebrow": "Selected work / Creative archive",
+      "titleLine1": "Selected work.",
+      "titleLine2": "Built with intent.",
+      "description": "A curated archive of web design, product interfaces, and engineering work — presented with the thinking and craft behind each build.",
+      "projectCount": "{count, plural, one {# project} other {# projects}} in the archive",
+      "browseCta": "Browse the archive",
+      "visualEyebrow": "Archive index",
+      "visualCaption": "Layered work, in sequence.",
+      "visualAriaLabel": "Abstract composition of overlapping project cards from the NavaLayer archive",
+      "placeholderNotice": "All projects in this archive are placeholder case studies until real work is published.",
+      "archive": {
+        "index": "01",
+        "eyebrow": "Project archive",
+        "title": "Browse by discipline.",
+        "description": "Filter the archive by discipline to see how design and engineering connect across the available projects."
+      },
+      "filters": {
+        "label": "Filter",
+        "groupLabel": "Filter projects by category",
+        "categories": {
+          "all": "All",
+          "web-design": "Web Design",
+          "ui-ux": "UI/UX",
+          "frontend": "Frontend",
+          "full-stack": "Full Stack"
+        },
+        "resultCount": "{shown} of {total} projects shown",
+        "empty": "No projects match this category yet."
+      }
     },
     "services": {
       "eyebrow": "Capabilities",

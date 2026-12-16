@@ -3,6 +3,9 @@ export type ProjectVisual = (typeof projectVisuals)[number];
 
 export type ProjectAccent = "accent" | "secondary" | "duo" | "neutral";
 
+export const projectCategoryIds = ["web-design", "ui-ux", "frontend", "full-stack"] as const;
+export type ProjectCategoryId = (typeof projectCategoryIds)[number];
+
 export const projectSlugs = [
   "placeholder-01",
   "placeholder-02",
@@ -14,10 +17,13 @@ export type ProjectSlug = (typeof projectSlugs)[number];
 export interface Project {
   slug: ProjectSlug;
   index: string;
+  categoryId: ProjectCategoryId;
   visual: ProjectVisual;
   accent: ProjectAccent;
   /** Sample stack values — placeholder content until real projects are added. */
   stack: readonly string[];
+  /** Only set once a real project year is confirmed. */
+  year?: string;
   featured: boolean;
 }
 
@@ -30,6 +36,7 @@ export const projects: readonly Project[] = [
   {
     slug: "placeholder-01",
     index: "01",
+    categoryId: "web-design",
     visual: "grid",
     accent: "accent",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
@@ -38,6 +45,7 @@ export const projects: readonly Project[] = [
   {
     slug: "placeholder-02",
     index: "02",
+    categoryId: "ui-ux",
     visual: "arc",
     accent: "secondary",
     stack: ["Figma", "Design Tokens", "Prototyping"],
@@ -46,6 +54,7 @@ export const projects: readonly Project[] = [
   {
     slug: "placeholder-03",
     index: "03",
+    categoryId: "frontend",
     visual: "layers",
     accent: "duo",
     stack: ["React", "Motion", "Accessibility"],
@@ -54,6 +63,7 @@ export const projects: readonly Project[] = [
   {
     slug: "placeholder-04",
     index: "04",
+    categoryId: "full-stack",
     visual: "orbit",
     accent: "neutral",
     stack: ["Node.js", "API Design", "Testing"],
@@ -72,5 +82,10 @@ export function getNextProject(slug: ProjectSlug): Project | undefined {
   }
   return projects[(currentIndex + 1) % projects.length];
 }
+
+/** Categories in display order that are actually represented in the data. */
+export const availableProjectCategories: readonly ProjectCategoryId[] = projectCategoryIds.filter(
+  (categoryId) => projects.some((project) => project.categoryId === categoryId),
+);
 
 export const featuredProjects = projects.filter((project) => project.featured);

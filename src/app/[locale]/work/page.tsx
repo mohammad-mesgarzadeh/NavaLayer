@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { PageHeader } from "@/components/shared/page-header";
-import { PlaceholderNotice } from "@/components/shared/placeholder-notice";
-import { Section } from "@/components/ui/section";
-import { projects } from "@/data/projects";
-import { ProjectGrid } from "@/features/portfolio/components/project-grid";
+import { ContactCTA } from "@/features/home/components/contact-cta";
+import { PortfolioArchive } from "@/features/portfolio/components/portfolio-archive";
+import { PortfolioHero } from "@/features/portfolio/components/portfolio-hero";
 import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,18 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-export default async function WorkPage() {
-  const t = await getTranslations("Pages.work");
-
+export default function WorkPage() {
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} description={t("description")}>
-        <PlaceholderNotice className="max-w-2xl">{t("placeholderNotice")}</PlaceholderNotice>
-      </PageHeader>
-
-      <Section>
-        <ProjectGrid projects={projects} />
-      </Section>
+      <PortfolioHero />
+      <PortfolioArchive />
+      <ContactCTA index="02" />
     </>
   );
 }

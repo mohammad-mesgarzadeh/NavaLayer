@@ -6,11 +6,23 @@ import { ServiceCard } from "./service-card";
 
 interface ServicesGridProps {
   services: readonly Service[];
-  variant?: "compact" | "detailed";
+  variant?: "compact" | "detailed" | "editorial";
   className?: string;
 }
 
 export function ServicesGrid({ services, variant = "compact", className }: ServicesGridProps) {
+  if (variant === "editorial") {
+    return (
+      <Reveal className={className}>
+        <div className="border-t border-border">
+          {services.map((service) => (
+            <ServiceCard key={service.id} service={service} variant="editorial" />
+          ))}
+        </div>
+      </Reveal>
+    );
+  }
+
   return (
     <div className={cn("grid gap-5 sm:grid-cols-2 lg:grid-cols-6", className)}>
       {services.map((service, index) => {

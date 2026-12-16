@@ -10,10 +10,16 @@ import { cn } from "@/lib/utils";
 interface ProjectCardProps {
   project: Project;
   layout?: "vertical" | "horizontal";
+  mediaClassName?: string;
   className?: string;
 }
 
-export async function ProjectCard({ project, layout = "vertical", className }: ProjectCardProps) {
+export async function ProjectCard({
+  project,
+  layout = "vertical",
+  mediaClassName,
+  className,
+}: ProjectCardProps) {
   const t = await getTranslations("Projects");
   const tc = await getTranslations("Common");
   const slug = project.slug;
@@ -29,31 +35,37 @@ export async function ProjectCard({ project, layout = "vertical", className }: P
         href={`/projects/${slug}`}
         className={cn(
           "flex h-full flex-col gap-5 rounded-card focus-visible:outline-offset-4",
-          isHorizontal && "lg:flex-row lg:items-stretch lg:gap-8",
+          isHorizontal && "lg:flex-row lg:items-stretch lg:gap-10",
         )}
       >
         <div
           className={cn(
-            "relative overflow-hidden rounded-card border border-border bg-surface transition-colors duration-300 group-hover:border-border-strong",
-            isHorizontal && "lg:w-[58%]",
+            "relative overflow-hidden rounded-card border border-border bg-surface transition-colors duration-500 ease-editorial group-hover:border-border-strong",
+            isHorizontal && "lg:w-[58%] lg:shrink-0 lg:self-stretch",
           )}
         >
           <div
             className={cn(
               "aspect-[4/3] w-full overflow-hidden",
-              isHorizontal && "lg:aspect-auto lg:h-full lg:min-h-80",
+              mediaClassName,
+              isHorizontal && "lg:aspect-[16/10]",
             )}
           >
-            <div className="h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.03]">
+            <div className="h-full w-full transition-transform duration-700 ease-editorial group-hover:scale-[1.04]">
               <ProjectVisual variant={project.visual} accent={project.accent} />
             </div>
           </div>
 
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-card ring-1 ring-foreground/5 ring-inset"
+          />
+
           <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-3">
-            <Badge variant="muted" className="bg-background/75 backdrop-blur-sm">
+            <Badge variant="muted" className="border-border/80 bg-background/80">
               {t("placeholderBadge")}
             </Badge>
-            <span className="type-caption rounded-full border border-border bg-background/75 px-2.5 py-1 text-muted">
+            <span className="type-caption rounded-full border border-border/80 bg-background/80 px-2.5 py-1 text-muted tabular-nums">
               {project.index}
             </span>
           </div>
@@ -61,22 +73,35 @@ export async function ProjectCard({ project, layout = "vertical", className }: P
 
         <div
           className={cn(
-            "flex flex-1 flex-col gap-2.5",
-            isHorizontal && "lg:justify-center lg:py-4 lg:pe-4",
+            "flex flex-1 flex-col",
+            isHorizontal && "lg:justify-center lg:py-6 lg:pe-4",
           )}
         >
-          <p className="type-caption text-muted">{category}</p>
-          <h3 className="type-h3 text-foreground transition-colors duration-300 group-hover:text-accent">
+          <div className="flex items-center gap-3 border-b border-border/70 pb-3">
+            <p className="type-caption text-muted">{category}</p>
+            <span
+              aria-hidden="true"
+              className="ms-auto h-px w-8 bg-border-strong transition-[width,background-color] duration-500 ease-editorial group-hover:w-12 group-hover:bg-accent"
+            />
+          </div>
+
+          <h3 className="type-h3 mt-5 text-foreground transition-colors duration-300 group-hover:text-accent">
             {title}
           </h3>
-          <p className="type-body line-clamp-3 max-w-xl text-muted">{summary}</p>
-          <span className="type-small mt-2 inline-flex items-center gap-2 font-medium text-accent">
-            {tc("viewProject")}
-            <ArrowUpRight
+
+          <p className="type-body mt-3 line-clamp-3 max-w-xl text-muted">{summary}</p>
+
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <span className="type-small font-medium text-foreground/85 transition-colors duration-300 group-hover:text-accent">
+              {tc("viewProject")}
+            </span>
+            <span
               aria-hidden="true"
-              className="size-4 transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-            />
-          </span>
+              className="grid size-10 shrink-0 place-items-center rounded-full border border-border-strong text-foreground transition-[background-color,border-color,color] duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-background"
+            >
+              <ArrowUpRight className="size-4 transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+            </span>
+          </div>
         </div>
       </Link>
     </article>

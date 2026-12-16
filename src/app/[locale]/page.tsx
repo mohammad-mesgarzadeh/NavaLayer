@@ -29,7 +29,7 @@ export default function HomePage() {
       <ServicesSection />
       <WorkflowSection />
       <AboutSection />
-      <ContactCTA />
+      <ContactCTA index="05" />
     </>
   );
 }

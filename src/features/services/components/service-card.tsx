@@ -24,7 +24,7 @@ const serviceIcons: Record<ServiceId, LucideIcon> = {
 
 interface ServiceCardProps {
   service: Service;
-  variant?: "compact" | "detailed";
+  variant?: "compact" | "detailed" | "editorial";
   className?: string;
 }
 
@@ -33,6 +33,39 @@ export async function ServiceCard({ service, variant = "compact", className }: S
   const Icon = serviceIcons[service.id];
   const deliverables =
     variant === "detailed" ? (t.raw(`items.${service.id}.deliverables`) as string[]) : [];
+
+  if (variant === "editorial") {
+    return (
+      <article className={cn("group relative border-b border-border", className)}>
+        <div className="grid gap-4 py-7 transition-colors duration-300 sm:grid-cols-[auto_1fr] sm:items-center sm:gap-x-6 lg:grid-cols-12 lg:gap-x-8 lg:py-9">
+          <div className="flex items-center gap-4 lg:col-span-3">
+            <span
+              aria-hidden="true"
+              className="type-caption text-muted/55 tabular-nums transition-colors duration-300 group-hover:text-accent"
+            >
+              {service.index}
+            </span>
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border-strong bg-surface/60 text-accent transition-[border-color,background-color,transform] duration-300 ease-editorial group-hover:-rotate-6 group-hover:border-accent/60 group-hover:bg-accent/10">
+              <Icon aria-hidden="true" className="size-4" />
+            </span>
+          </div>
+
+          <h3 className="type-h3 text-foreground transition-transform duration-300 ease-editorial lg:col-span-4 lg:group-hover:translate-x-1 rtl:lg:group-hover:-translate-x-1">
+            {t(`items.${service.id}.title`)}
+          </h3>
+
+          <p className="type-body max-w-2xl text-muted sm:col-start-2 lg:col-span-5 lg:col-start-8">
+            {t(`items.${service.id}.description`)}
+          </p>
+        </div>
+
+        <span
+          aria-hidden="true"
+          className="absolute start-0 bottom-0 h-px w-0 bg-accent transition-[width] duration-500 ease-editorial group-hover:w-full"
+        />
+      </article>
+    );
+  }
 
   return (
     <article

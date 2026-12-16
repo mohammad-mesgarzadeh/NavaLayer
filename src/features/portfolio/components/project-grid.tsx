@@ -14,7 +14,7 @@ export function ProjectGrid({ projects, variant = "default", className }: Projec
   if (variant === "featured") {
     return (
       <div
-        className={cn("grid gap-x-6 gap-y-12 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-20", className)}
+        className={cn("grid gap-x-6 gap-y-14 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-24", className)}
       >
         {projects.map((project, index) => {
           if (index === 0) {
@@ -27,15 +27,19 @@ export function ProjectGrid({ projects, variant = "default", className }: Projec
 
           if (index === 1) {
             return (
-              <Reveal key={project.slug} delay={0.08} className="lg:col-span-5 lg:mt-20">
-                <ProjectCard project={project} />
+              <Reveal key={project.slug} delay={0.08} className="lg:col-span-5 lg:mt-24">
+                <ProjectCard project={project} mediaClassName="lg:aspect-[4/5]" />
               </Reveal>
             );
           }
 
           return (
             <Reveal key={project.slug} delay={0.05} className="lg:col-span-12">
-              <ProjectCard project={project} layout="horizontal" />
+              <ProjectCard
+                project={project}
+                layout="horizontal"
+                mediaClassName="lg:aspect-[16/10]"
+              />
             </Reveal>
           );
         })}

@@ -31,7 +31,7 @@ export function LanguageSwitcher({ className, onNavigate }: LanguageSwitcherProp
       role="group"
       aria-label={t("languageSwitcher")}
       className={cn(
-        "inline-flex items-center rounded-full border border-border bg-surface/60 p-1",
+        "inline-flex items-center rounded-full border border-border/90 bg-surface/50 p-0.5 shadow-[inset_0_1px_0_rgb(244_244_240/0.04)]",
         className,
       )}
     >
@@ -49,9 +49,9 @@ export function LanguageSwitcher({ className, onNavigate }: LanguageSwitcherProp
             aria-current={active ? "true" : undefined}
             aria-label={labels[item]}
             className={cn(
-              "rounded-full px-2.5 py-1 text-xs font-semibold tracking-[0.08em] transition-colors duration-200",
+              "rounded-full px-2.5 py-1.5 text-[0.6875rem] leading-none font-semibold tracking-[0.14em] transition-[color,background-color,box-shadow] duration-200",
               active
-                ? "bg-accent text-background"
+                ? "bg-accent text-background shadow-[0_0_18px_-6px_rgb(198_245_106/0.7)]"
                 : "text-muted hover:text-foreground focus-visible:text-foreground",
             )}
           >

@@ -13,23 +13,28 @@ export async function SelectedWorks() {
   const t = await getTranslations("Home");
 
   return (
-    <Section id="selected-works" aria-labelledby="selected-works-title">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+    <Section id="selected-works" aria-labelledby="selected-works-title" className="overflow-hidden">
+      <div className="flex flex-col gap-7 border-b border-border pb-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16 lg:pb-12">
         <SectionHeading
           id="selected-works-title"
+          index="01"
           eyebrow={t("selectedWorks.eyebrow")}
           title={t("selectedWorks.title")}
           description={t("selectedWorks.description")}
+          className="max-w-3xl"
         />
-        <Button asChild variant="outline" className="shrink-0 self-start sm:self-auto">
-          <Link href="/work">
-            {t("selectedWorks.viewAll")}
-            <ArrowRight
-              aria-hidden="true"
-              className="transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
-            />
-          </Link>
-        </Button>
+        <div className="flex shrink-0 flex-col items-start gap-4 lg:items-end">
+          <span aria-hidden="true" className="hidden h-px w-24 bg-border-strong lg:block" />
+          <Button asChild variant="outline" className="self-start lg:self-auto">
+            <Link href="/work">
+              {t("selectedWorks.viewAll")}
+              <ArrowRight
+                aria-hidden="true"
+                className="transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+              />
+            </Link>
+          </Button>
+        </div>
       </div>
 
       <ProjectGrid

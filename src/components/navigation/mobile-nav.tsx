@@ -46,27 +46,40 @@ export function MobileNav() {
           <SheetDescription className="sr-only">{t("menuDescription")}</SheetDescription>
         </SheetHeader>
 
-        <nav aria-label={t("mobileNavigation")} className="flex-1 overflow-y-auto px-3 py-5">
-          <ul className="flex flex-col gap-1">
+        <nav aria-label={t("mobileNavigation")} className="flex-1 overflow-y-auto px-5 py-4">
+          <ul className="flex flex-col">
             {mainNav.map((item, index) => {
               const active = isActive(item.match);
 
               return (
-                <li key={item.key}>
+                <li key={item.key} className="border-b border-border/70 last:border-b-0">
                   <SheetClose asChild>
                     <Link
                       href={item.href}
                       onClick={close}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center justify-between rounded-2xl px-4 py-3.5 transition-colors duration-200",
-                        active
-                          ? "bg-surface-raised text-foreground"
-                          : "text-muted hover:bg-surface-raised/60 hover:text-foreground",
+                        "group flex items-center justify-between gap-4 py-4 transition-colors duration-200",
+                        active ? "text-foreground" : "text-muted hover:text-foreground",
                       )}
                     >
-                      <span className="type-h3">{t(item.key)}</span>
-                      <span aria-hidden="true" className="type-caption text-muted">
+                      <span className="flex items-center gap-3">
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "h-6 w-0.5 transition-colors duration-200",
+                            active ? "bg-accent" : "bg-transparent",
+                          )}
+                        />
+                        <span className="type-h3">{t(item.key)}</span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "type-caption tabular-nums transition-colors duration-200",
+                          active ? "text-accent" : "text-muted/60 group-hover:text-foreground",
+                        )}
+                      >
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </Link>

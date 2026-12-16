@@ -1,6 +1,8 @@
 import { cn } from "@/lib/utils";
 
 export interface SectionHeadingProps {
+  /** Decorative section numeral shown before the eyebrow. */
+  index?: string;
   eyebrow?: string;
   title: string;
   description?: string;
@@ -13,6 +15,7 @@ export interface SectionHeadingProps {
 }
 
 export function SectionHeading({
+  index,
   eyebrow,
   title,
   description,
@@ -32,9 +35,14 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="type-eyebrow text-accent">
-          <span aria-hidden="true" className="h-px w-6 bg-accent/70" />
-          {eyebrow}
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          {index ? (
+            <span aria-hidden="true" className="type-caption text-muted/60 tabular-nums">
+              {index}
+            </span>
+          ) : null}
+          <span aria-hidden="true" className="h-px w-8 bg-accent/70" />
+          <span className="type-eyebrow text-accent">{eyebrow}</span>
         </p>
       ) : null}
       <Heading id={id} className={cn("type-h2 text-foreground", titleClassName)}>

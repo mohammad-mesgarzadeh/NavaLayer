@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { DesktopNav } from "@/components/navigation/desktop-nav";
@@ -13,16 +14,28 @@ export async function Header() {
   const tc = await getTranslations("Common");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-3 lg:h-20">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+      <Container className="relative flex h-[4.25rem] items-center justify-between gap-4 lg:h-20">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute start-0 bottom-0 hidden h-px w-20 bg-accent/70 lg:block"
+        />
+
         <Logo label={tc("brandHome")} />
 
         <DesktopNav />
 
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
-          <Button asChild size="sm" className="hidden md:inline-flex">
-            <Link href="/contact">{t("cta")}</Link>
+          <span aria-hidden="true" className="hidden h-5 w-px bg-border lg:block" />
+          <Button asChild size="sm" className="hidden h-9 px-4 text-[0.8125rem] md:inline-flex">
+            <Link href="/contact">
+              {t("cta")}
+              <ArrowUpRight
+                aria-hidden="true"
+                className="transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+              />
+            </Link>
           </Button>
           <MobileNav />
         </div>

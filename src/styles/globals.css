@@ -183,6 +183,14 @@ html[lang="fa"] {
     line-height: 1.7;
   }
 
+  .type-statement {
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: var(--tracking-heading);
+  }
+
   .type-body {
     font-size: 1rem;
     line-height: 1.75;
@@ -226,12 +234,27 @@ html[lang="fa"] {
     line-height: 1.55;
   }
 
+  html[lang="fa"] .type-statement {
+    line-height: 1.85;
+  }
+
   /* Decorative grid used in editorial surfaces */
   .bg-editorial-grid {
     background-image:
       linear-gradient(to right, rgb(244 244 240 / 0.045) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(244 244 240 / 0.045) 1px, transparent 1px);
     background-size: 64px 64px;
+  }
+
+  /* Outlined editorial numerals; fill/stroke shift on group hover. */
+  .numeral-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-border-strong);
+    transition: -webkit-text-stroke-color 300ms var(--ease-editorial);
+  }
+
+  .group:hover .numeral-outline {
+    -webkit-text-stroke-color: var(--color-accent);
   }
 
   /* CSS-only entrance for above-the-fold content (no JS required) */
@@ -241,6 +264,11 @@ html[lang="fa"] {
 
   .animate-enter-scale {
     animation: enter-scale 900ms var(--ease-editorial) both;
+  }
+
+  /* Slow decorative orbit used inside the hero artwork. */
+  .animate-orbit {
+    animation: orbit 48s linear infinite;
   }
 }
 
@@ -263,6 +291,12 @@ html[lang="fa"] {
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -289,5 +323,9 @@ html[lang="fa"] {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .animate-orbit {
+    animation: none !important;
   }
 }

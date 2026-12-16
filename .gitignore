@@ -155,3 +155,20 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Next.js / project specific
+next-env.d.ts
+.vercel
+*.tsbuildinfo
+
+# Testing (Playwright)
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Generated next-intl message declarations
+messages/*.d.json.ts
+
+# OS / editor
+.DS_Store

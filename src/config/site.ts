@@ -1,0 +1,25 @@
+import { z } from "zod";
+
+/**
+ * PLACEHOLDER domain.
+ * Do not treat this as the production domain — set NEXT_PUBLIC_SITE_URL in the
+ * deployment environment once the real domain is confirmed.
+ */
+const fallbackSiteUrl = "https://your-domain.example";
+
+const siteUrlSchema = z.string().url();
+
+function resolveSiteUrl(): string {
+  const parsed = siteUrlSchema.safeParse(process.env.NEXT_PUBLIC_SITE_URL);
+  return parsed.success ? parsed.data.replace(/\/+$/, "") : fallbackSiteUrl;
+}
+
+export const siteConfig = {
+  name: "NavaLayer",
+  slogan: "Design Beyond Pixels.",
+  url: resolveSiteUrl(),
+  /** PLACEHOLDER contact address — replace before launch. */
+  placeholderEmail: "hello@navalayer.example",
+  ogImage: "/images/og-image.png",
+  ogImageAlt: "NavaLayer — Design Beyond Pixels.",
+} as const;

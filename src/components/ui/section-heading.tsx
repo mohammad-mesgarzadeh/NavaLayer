@@ -1,0 +1,48 @@
+import { cn } from "@/lib/utils";
+
+export interface SectionHeadingProps {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "start" | "center";
+  as?: "h1" | "h2" | "h3";
+  id?: string;
+  className?: string;
+  titleClassName?: string;
+  descriptionClassName?: string;
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "start",
+  as: Heading = "h2",
+  id,
+  className,
+  titleClassName,
+  descriptionClassName,
+}: SectionHeadingProps) {
+  return (
+    <div
+      className={cn(
+        "flex flex-col gap-4",
+        align === "center" ? "mx-auto max-w-3xl items-center text-center" : "items-start",
+        className,
+      )}
+    >
+      {eyebrow ? (
+        <p className="type-eyebrow text-accent">
+          <span aria-hidden="true" className="h-px w-6 bg-accent/70" />
+          {eyebrow}
+        </p>
+      ) : null}
+      <Heading id={id} className={cn("type-h2 text-foreground", titleClassName)}>
+        {title}
+      </Heading>
+      {description ? (
+        <p className={cn("type-lead max-w-2xl text-muted", descriptionClassName)}>{description}</p>
+      ) : null}
+    </div>
+  );
+}

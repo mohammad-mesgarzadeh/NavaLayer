@@ -1,0 +1,335 @@
+{
+  "Metadata": {
+    "siteName": "NavaLayer",
+    "titleTemplate": "%s — NavaLayer",
+    "defaultTitle": "NavaLayer — Design Beyond Pixels.",
+    "defaultDescription": "NavaLayer is a bilingual creative developer portfolio focused on web design, UI/UX design, frontend development, backend development, and software engineering.",
+    "pages": {
+      "home": {
+        "title": "Design Beyond Pixels.",
+        "description": "NavaLayer is a creative developer portfolio shaping premium websites, thoughtful interfaces, and dependable digital products — from first sketch to production code."
+      },
+      "work": {
+        "title": "Work",
+        "description": "Selected web design, UI/UX, frontend, and software engineering case studies from NavaLayer. Project entries are placeholders until real work is published."
+      },
+      "services": {
+        "title": "Services",
+        "description": "Web design, UI/UX design, frontend development, backend development, and software engineering services from NavaLayer."
+      },
+      "about": {
+        "title": "About",
+        "description": "The approach, working principles, and capabilities behind NavaLayer — where design thinking meets engineering discipline."
+      },
+      "contact": {
+        "title": "Contact",
+        "description": "Start a conversation with NavaLayer about your next website, digital product, or software project."
+      }
+    }
+  },
+  "Nav": {
+    "work": "Work",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "cta": "Let's talk",
+    "primaryNavigation": "Primary navigation",
+    "mobileNavigation": "Mobile navigation",
+    "footerNavigation": "Footer navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Menu",
+    "menuDescription": "Navigate through the pages of NavaLayer.",
+    "languageSwitcher": "Change language",
+    "languageEn": "English",
+    "languageFa": "فارسی"
+  },
+  "Common": {
+    "skipToContent": "Skip to content",
+    "brandHome": "NavaLayer — home",
+    "placeholder": "Placeholder",
+    "sampleContent": "Sample content",
+    "viewProject": "View case study",
+    "backToWork": "Back to work",
+    "backToHome": "Back to home"
+  },
+  "Home": {
+    "hero": {
+      "eyebrow": "Creative Developer · Designer · Engineer",
+      "titleLine1": "Design",
+      "titleLine2": "Beyond",
+      "titleLine3": "Pixels.",
+      "description": "A creative developer portfolio shaping premium websites, thoughtful interfaces, and dependable digital products — from first sketch to production code.",
+      "primaryCta": "Explore my work",
+      "secondaryCta": "Contact me",
+      "disciplines": "Web Design · UI/UX · Frontend · Backend · Software",
+      "visualEyebrow": "NavaLayer / 001",
+      "visualCaption": "Layered systems. Clear outcomes.",
+      "visualAriaLabel": "Abstract architectural composition of layered panels, arcs, and grid lines representing the NavaLayer design approach"
+    },
+    "selectedWorks": {
+      "eyebrow": "Selected Works",
+      "title": "Work built to be felt, not just seen.",
+      "description": "A small selection of placeholder case studies prepared to demonstrate the portfolio system. Real projects will replace them as they are published.",
+      "viewAll": "View all work"
+    },
+    "services": {
+      "eyebrow": "Services",
+      "title": "Strategy, design, and engineering in one layer.",
+      "description": "From interface design to production-ready software, every engagement is shaped around clarity, craft, and long-term maintainability.",
+      "viewAll": "Explore services"
+    },
+    "workflow": {
+      "eyebrow": "Workflow",
+      "title": "A clear process from idea to launch.",
+      "description": "A sample four-step workflow showing how a project moves from discovery to delivery. Details are tailored to each engagement."
+    },
+    "about": {
+      "eyebrow": "About NavaLayer",
+      "title": "Design thinking, engineering discipline.",
+      "description": "NavaLayer brings design sensibility and engineering rigor together. The focus is simple: interfaces that feel considered and software that stays reliable as it grows.",
+      "secondary": "Bilingual by design, accessible by default, and built to adapt across cultures and devices.",
+      "cta": "More about NavaLayer",
+      "placeholderNote": "Profile details and biography are placeholders until final copy is provided."
+    },
+    "contactCta": {
+      "eyebrow": "Start a conversation",
+      "title": "Have a project in mind? Let's shape the next layer.",
+      "description": "Share a few details about what you are building, and let's explore how design and engineering can move it forward.",
+      "primaryCta": "Start a project",
+      "secondaryCta": "See services"
+    }
+  },
+  "Projects": {
+    "placeholderBadge": "Placeholder case study",
+    "items": {
+      "placeholder-01": {
+        "title": "Placeholder Project 01",
+        "category": "Web Design · Placeholder",
+        "summary": "A placeholder slot for a premium marketing website. Replace this copy with a real project narrative.",
+        "overview": "This is placeholder content used to validate the layout of a project case study. It does not describe a real client, outcome, or deliverable.",
+        "approach": "Use this space to explain the problem, the design direction, and the engineering decisions behind a future project.",
+        "scope": ["Art direction", "Responsive web design", "Frontend build"]
+      },
+      "placeholder-02": {
+        "title": "Placeholder Project 02",
+        "category": "UI/UX Design · Placeholder",
+        "summary": "A placeholder slot for a product interface and design system case study. Replace this copy with real work.",
+        "overview": "This placeholder entry demonstrates how a UI/UX case study will be structured. No real product, client, or result is represented.",
+        "approach": "Describe the research, user flows, interface decisions, and system thinking that shaped a future product.",
+        "scope": ["User flows", "Interactive prototype", "Design system foundations"]
+      },
+      "placeholder-03": {
+        "title": "Placeholder Project 03",
+        "category": "Frontend Development · Placeholder",
+        "summary": "A placeholder slot for a performance-focused web application. Replace this copy with a real engineering story.",
+        "overview": "This placeholder entry validates the layout for frontend engineering case studies. It does not reference a real build, metric, or client.",
+        "approach": "Use this section to cover component architecture, accessibility, motion, and performance decisions.",
+        "scope": [
+          "Component architecture",
+          "Responsive & RTL layouts",
+          "Accessibility and performance"
+        ]
+      },
+      "placeholder-04": {
+        "title": "Placeholder Project 04",
+        "category": "Software Engineering · Placeholder",
+        "summary": "A placeholder slot for a full-stack product or platform. Replace this copy with a real software project.",
+        "overview": "This placeholder entry shows how a software engineering case study will read. No real system, client, or outcome is represented.",
+        "approach": "Explain the technical constraints, architecture, integrations, and trade-offs behind a future project.",
+        "scope": ["API and data modeling", "Full-stack implementation", "Testing and tooling"]
+      }
+    },
+    "detail": {
+      "placeholderNotice": "Placeholder case study — this page exists to demonstrate the project layout. No real client, result, or testimonial is represented.",
+      "overviewTitle": "Overview",
+      "approachTitle": "Approach",
+      "scopeTitle": "Sample scope",
+      "stackTitle": "Sample stack",
+      "categoryLabel": "Category",
+      "indexLabel": "Project",
+      "nextProjectLabel": "Next project"
+    }
+  },
+  "Services": {
+    "items": {
+      "web-design": {
+        "title": "Web Design",
+        "description": "Editorial, responsive websites that pair strong visual direction with clear structure and purposeful interaction.",
+        "deliverables": [
+          "Art direction & visual language",
+          "Responsive page layouts",
+          "Design handoff or implementation"
+        ]
+      },
+      "ui-ux-design": {
+        "title": "UI/UX Design",
+        "description": "Product interfaces and design systems that make complex flows feel calm, coherent, and easy to use.",
+        "deliverables": [
+          "User flows & wireframes",
+          "Interface design & prototypes",
+          "Reusable design system foundations"
+        ]
+      },
+      "frontend-development": {
+        "title": "Frontend Development",
+        "description": "Accessible, high-performance interfaces built with modern React and typed, maintainable code.",
+        "deliverables": [
+          "Component architecture",
+          "Responsive & RTL-ready layouts",
+          "Accessibility and performance passes"
+        ]
+      },
+      "backend-development": {
+        "title": "Backend Development",
+        "description": "Clean APIs and reliable server-side foundations designed to support products as they grow.",
+        "deliverables": [
+          "API and data modeling",
+          "Validation and error handling",
+          "Integration-ready architecture"
+        ]
+      },
+      "software-engineering": {
+        "title": "Software Engineering",
+        "description": "End-to-end product thinking that connects design, frontend, and backend into one dependable system.",
+        "deliverables": [
+          "Technical planning & architecture",
+          "Full-stack implementation",
+          "Testing, tooling, and maintainability"
+        ]
+      }
+    },
+    "detail": {
+      "includesTitle": "What's included",
+      "cta": "Discuss this service"
+    }
+  },
+  "Workflow": {
+    "items": {
+      "discover": {
+        "title": "Discover",
+        "description": "Clarify goals, audiences, and constraints before any visual decision is made."
+      },
+      "design": {
+        "title": "Design",
+        "description": "Shape the structure, visual language, and interactions around real content."
+      },
+      "build": {
+        "title": "Build",
+        "description": "Turn the direction into clean, accessible, responsive code with a maintainable foundation."
+      },
+      "deliver": {
+        "title": "Deliver",
+        "description": "Test, refine, document, and prepare the product for a confident launch and future growth."
+      }
+    }
+  },
+  "Pages": {
+    "work": {
+      "eyebrow": "Portfolio",
+      "title": "Selected work, clearly labeled.",
+      "description": "The case studies below are placeholders that demonstrate how real projects will be presented. Each one will be replaced with an actual project, process, and outcome.",
+      "placeholderNotice": "All projects in this section are placeholder case studies."
+    },
+    "services": {
+      "eyebrow": "Capabilities",
+      "title": "Services that connect design and engineering.",
+      "description": "Choose a single discipline or combine them into an end-to-end engagement. Every service is shaped around the goals of the project."
+    },
+    "about": {
+      "eyebrow": "About NavaLayer",
+      "title": "Design with intent. Build with care.",
+      "intro": "NavaLayer is a personal creative developer portfolio built around a simple belief: thoughtful design and solid engineering belong together. The practice moves between visual direction, interface design, and production code.",
+      "placeholderNote": "Biography, experience history, and personal details are placeholders until final copy is provided. No experience, awards, or client claims are represented here.",
+      "principlesTitle": "Working principles",
+      "capabilitiesTitle": "Capabilities",
+      "capabilitiesDescription": "Web design, UI/UX, frontend, backend, and software engineering — available individually or as a complete product cycle.",
+      "capabilitiesCta": "Explore services"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Let's start with a clear conversation.",
+      "description": "Share the context, goals, and rough scope of your project. The form below is a front-end preview and is not connected to a backend yet."
+    }
+  },
+  "About": {
+    "principles": {
+      "clarity": {
+        "title": "Clarity first",
+        "description": "Every layout, label, and interaction should make the next step easier to understand."
+      },
+      "craft": {
+        "title": "Craft in the details",
+        "description": "Typography, spacing, motion, and code quality are treated as part of the same design decision."
+      },
+      "accessibility": {
+        "title": "Accessible by default",
+        "description": "Contrast, keyboard access, semantics, and reduced-motion support are built in from the start."
+      },
+      "bilingual": {
+        "title": "Bilingual and direction-aware",
+        "description": "Persian and English experiences are designed together, with true RTL and LTR layouts."
+      }
+    }
+  },
+  "Contact": {
+    "info": {
+      "emailTitle": "Email",
+      "emailNote": "Placeholder contact detail — replace with the real address before launch.",
+      "nextStepsTitle": "What to include",
+      "nextSteps": [
+        "What you are building",
+        "Who it is for",
+        "Timeline and rough scope",
+        "Links or references"
+      ]
+    },
+    "form": {
+      "title": "Project inquiry",
+      "description": "A front-end preview of the contact form. Validation is ready; message delivery will be connected in the backend phase.",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "projectType": "Project type",
+      "projectTypePlaceholder": "Select a project type",
+      "projectTypes": {
+        "website": "Website",
+        "product": "Digital product",
+        "design": "Design & UI/UX",
+        "other": "Something else"
+      },
+      "message": "Message",
+      "messagePlaceholder": "A few lines about your project, goals, and timing.",
+      "submit": "Send message",
+      "requiredHint": "All fields are required.",
+      "previewNote": "Front-end preview only — no message is sent or stored yet.",
+      "previewNotice": "Front-end preview only — no message was sent or stored. Backend delivery will be connected in a later phase.",
+      "validation": {
+        "nameMin": "Please enter your name (at least 2 characters).",
+        "nameMax": "Name must be 80 characters or fewer.",
+        "emailInvalid": "Please enter a valid email address.",
+        "projectTypeRequired": "Please select a project type.",
+        "messageMin": "Please add a little more detail (at least 20 characters).",
+        "messageMax": "Message must be 2000 characters or fewer.",
+        "generic": "Please check this field."
+      }
+    }
+  },
+  "Footer": {
+    "tagline": "Design Beyond Pixels. A bilingual creative developer portfolio for thoughtful web design and dependable software.",
+    "navigationTitle": "Explore",
+    "contactTitle": "Contact",
+    "emailLabel": "Email",
+    "placeholderNote": "Portfolio content and contact details are placeholders until real content is provided.",
+    "rights": "All rights reserved.",
+    "builtWith": "Built with Next.js"
+  },
+  "NotFound": {
+    "eyebrow": "404",
+    "title": "This page is on another layer.",
+    "description": "The page you are looking for does not exist or may have moved.",
+    "backHome": "Back to home",
+    "viewWork": "View work"
+  }
+}

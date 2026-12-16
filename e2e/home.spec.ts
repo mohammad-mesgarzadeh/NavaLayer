@@ -30,7 +30,8 @@ test.describe("Homepage", () => {
     await expect(heading).toContainText("طراحی");
     await expect(heading).toContainText("پیکسل");
 
-    await expect(page.getByRole("heading", { name: "آثار منتخب" })).toBeVisible();
+    await expect(page.getByText("آثار منتخب")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /کارهایی که باید حس شوند/ })).toBeVisible();
     await expect(page.getByRole("link", { name: /مشاهده نمونه‌کارها/ }).first()).toBeVisible();
   });
 

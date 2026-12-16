@@ -73,12 +73,58 @@ test.describe("Locale switcher and routes", () => {
       "This page is on another layer.",
     );
 
+    // The 404 must be in the server HTML (not hydration-only).
+    // Read the body before navigating away, while the response is still attached.
+    if (!response) {
+      throw new Error("Expected the English 404 response to be available.");
+    }
+    const enBody = await response.text();
+    expect(enBody).toContain('<html lang="en" dir="ltr"');
+    expect(enBody).toContain("This page is on another layer.");
+
     const faResponse = await page.goto("/fa/projects/not-a-project");
     expect(faResponse?.status()).toBe(404);
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "این صفحه در لایه دیگری است.",
     );
+
+    if (!faResponse) {
+      throw new Error("Expected the Persian 404 response to be available.");
+    }
+    const faBody = await faResponse.text();
+    expect(faBody).toContain('<html lang="fa" dir="rtl"');
+    expect(faBody).toContain("این صفحه در لایه دیگری است.");
+
+    // Direct visits to the internal 404 route also return a 404 status.
+    const directResponse = await page.goto("/en/system-404");
+    expect(directResponse?.status()).toBe(404);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "This page is on another layer.",
+    );
+  });
+
+  test("localized 404 content is readable without JavaScript", async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+
+    const enResponse = await page.goto("/en/this-route-does-not-exist");
+    expect(enResponse?.status()).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "This page is on another layer.",
+    );
+
+    const faResponse = await page.goto("/fa/projects/not-a-project");
+    expect(faResponse?.status()).toBe(404);
+    await expect(page.locator("html")).toHaveAttribute("lang", "fa");
+    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(
+      "این صفحه در لایه دیگری است.",
+    );
+
+    await context.close();
   });
 
   test("sitemap, robots, and OG image are served", async ({ request }) => {

@@ -19,20 +19,20 @@ A production-oriented, bilingual (English / Persian) frontend foundation for the
 
 ## Tech Stack
 
-| Area               | Choice                                                                 |
-| ------------------ | ---------------------------------------------------------------------- |
-| Framework          | Next.js `16.5.2` (App Router, Turbopack, Cache Components)             |
-| UI runtime         | React `19.3.1`, React DOM `19.3.1`                                     |
-| Language           | TypeScript `6.0.3` (strict)                                            |
-| Styling            | Tailwind CSS `4.3.5` (`@tailwindcss/turbopack`), `tw-animate-css`      |
-| i18n               | next-intl `4.17.3` with `next/root-params`                             |
-| Motion             | Motion `15.0.3` (`motion/react`)                                       |
-| Icons              | lucide-react `1.92.0`                                                  |
-| UI primitives      | `radix-ui` `1.8.4` (Slot, Dialog/Sheet), CVA, clsx, tailwind-merge     |
-| Validation         | Zod `4.6.7`                                                            |
-| Tooling            | ESLint `10.17.0`, eslint-config-next `16.5.2`, Prettier `3.10.3`       |
-| Testing            | Playwright `1.66.0`                                                    |
-| Package manager    | pnpm `12.29.0`                                                         |
+| Area            | Choice                                                             |
+| --------------- | ------------------------------------------------------------------ |
+| Framework       | Next.js `16.5.2` (App Router, Turbopack)                           |
+| UI runtime      | React `19.3.1`, React DOM `19.3.1`                                 |
+| Language        | TypeScript `6.0.3` (strict)                                        |
+| Styling         | Tailwind CSS `4.3.5` (`@tailwindcss/turbopack`), `tw-animate-css`  |
+| i18n            | next-intl `4.17.3` with `next/root-params`                         |
+| Motion          | Motion `15.0.3` (`motion/react`)                                   |
+| Icons           | lucide-react `1.92.0`                                              |
+| UI primitives   | `radix-ui` `1.8.4` (Slot, Dialog/Sheet), CVA, clsx, tailwind-merge |
+| Validation      | Zod `4.6.7`                                                        |
+| Tooling         | ESLint `10.17.0`, eslint-config-next `16.5.2`, Prettier `3.10.3`   |
+| Testing         | Playwright `1.66.0`                                                |
+| Package manager | pnpm `12.29.0`                                                     |
 
 ---
 
@@ -55,25 +55,25 @@ pnpm start
 
 ### Environment variables
 
-| Variable               | Required | Description                                                                                         |
-| ---------------------- | -------- | --------------------------------------------------------------------------------------------------- |
+| Variable               | Required | Description                                                                                                                                    |
+| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL` | No       | Public origin used for metadata, canonical URLs, sitemap, and robots. Falls back to `https://your-domain.example`. Invalid values are ignored. |
 
 ### Scripts
 
-| Command             | Purpose                                                       |
-| ------------------- | ------------------------------------------------------------- |
-| `pnpm dev`          | Start the development server                                 |
-| `pnpm build`        | Create a production build                                     |
-| `pnpm start`        | Serve the production build                                    |
-| `pnpm typecheck`    | Run `tsc --noEmit`                                            |
-| `pnpm lint`         | Run ESLint (Next.js core-web-vitals + TypeScript + Prettier)  |
-| `pnpm lint:fix`     | Auto-fix lint issues                                          |
-| `pnpm format`       | Format the codebase with Prettier                             |
-| `pnpm format:check` | Verify formatting without writing                             |
-| `pnpm check`        | Run typecheck, lint, and format check                         |
+| Command             | Purpose                                                        |
+| ------------------- | -------------------------------------------------------------- |
+| `pnpm dev`          | Start the development server                                   |
+| `pnpm build`        | Create a production build                                      |
+| `pnpm start`        | Serve the production build                                     |
+| `pnpm typecheck`    | Run `tsc --noEmit`                                             |
+| `pnpm lint`         | Run ESLint (Next.js core-web-vitals + TypeScript + Prettier)   |
+| `pnpm lint:fix`     | Auto-fix lint issues                                           |
+| `pnpm format`       | Format the codebase with Prettier                              |
+| `pnpm format:check` | Verify formatting without writing                              |
+| `pnpm check`        | Run typecheck, lint, and format check                          |
 | `pnpm test:e2e`     | Run the Playwright suite (builds and starts the app if needed) |
-| `pnpm test:e2e:ui`  | Run Playwright in UI mode                                     |
+| `pnpm test:e2e:ui`  | Run Playwright in UI mode                                      |
 
 > **Playwright browsers:** Run `pnpm exec playwright install chromium` once if Chromium is not already installed. The test config builds the app and starts `next start`, reusing an already-running server on port `3000` outside CI.
 
@@ -105,8 +105,8 @@ NavaLayer/
 │   │   │   ├── about/page.tsx         # About
 │   │   │   ├── contact/page.tsx       # Contact
 │   │   │   ├── projects/[slug]/page.tsx
-│   │   │   ├── not-found.tsx          # Localized 404
-│   │   │   └── [...rest]/page.tsx     # Catch-all → localized 404
+│   │   │   ├── not-found.tsx          # Framework 404 boundary
+│   │   │   └── system-404/page.tsx    # Server-rendered 404 target (proxy rewrite)
 │   │   ├── icon.svg
 │   │   ├── robots.ts
 │   │   └── sitemap.ts
@@ -117,7 +117,7 @@ NavaLayer/
 │   │   ├── shared/                    # Logo, Reveal, PageHeader, ProjectVisual, PlaceholderNotice
 │   │   └── ui/                        # Button, IconButton, Container, Section, SectionHeading,
 │   │                                  # Badge, Card, Sheet, Input, Textarea, Select, Field
-│   ├── config/                        # site, navigation, motion tokens
+│   ├── config/                        # site, navigation, motion tokens, known routes
 │   ├── data/                          # Projects, services, workflow, principles (structure + keys)
 │   ├── features/
 │   │   ├── home/components/           # HeroSection, HeroVisual, SelectedWorks, ServicesSection,
@@ -125,13 +125,14 @@ NavaLayer/
 │   │   ├── portfolio/components/      # ProjectCard, ProjectGrid, ProjectDetails
 │   │   ├── services/components/       # ServiceCard, ServicesGrid
 │   │   ├── about/components/          # PrinciplesGrid
+│   │   ├── errors/components/         # NotFoundContent
 │   │   └── contact/                   # ContactSection, ContactForm, Zod schema
 │   ├── hooks/                         # useActivePath
 │   ├── i18n/                          # config, routing, request, navigation
 │   ├── lib/                           # cn utility, fonts, metadata helpers
 │   ├── styles/globals.css             # Tailwind v4 theme, tokens, typography, motion CSS
 │   ├── types/                         # Shared types + next-intl type augmentation
-│   └── proxy.ts                       # Next.js 16 middleware (next-intl)
+│   └── proxy.ts                       # Next.js 16 middleware (next-intl + 404 routing)
 ├── .env.example
 ├── .prettierrc.json / .prettierignore
 ├── eslint.config.mjs
@@ -163,6 +164,19 @@ NavaLayer/
 - `src/i18n/navigation.ts` exports locale-aware `Link`, `redirect`, `usePathname`, and `useRouter`. Always import navigation APIs from here.
 - `src/i18n/config.ts` centralizes locale metadata: native labels, direction, `lang`, and Open Graph locale.
 
+### Unknown routes and 404 handling
+
+Next.js 16.5 currently renders page-level `notFound()` as a client-only error shell in production (upstream issues: `vercel/next.js#99287`, `#100596`, `#99793`, `#102480`). The response status is 404, but the server HTML is an empty `__next_error__` document, so the localized 404 is invisible without JavaScript.
+
+Until that is fixed upstream, `src/proxy.ts` handles unknown localized paths itself:
+
+1. `src/config/routes.ts` lists every known locale-less path (static pages plus generated project slugs).
+2. If the requested `/{locale}/...` path is unknown, the proxy rewrites it to `/{locale}/system-404`, which renders `NotFoundContent` on the server inside the normal locale layout, and forces a `404` status.
+3. The internal route rejects direct visits with the same 404 rewrite, so it cannot be indexed or used as a soft-404.
+4. `src/app/[locale]/not-found.tsx` still exists as the framework boundary (for `notFound()` calls inside known pages) and shares the same content component.
+
+This keeps `lang`/`dir`, header/footer, localized copy, and a real 404 status in the server response, including with JavaScript disabled. When the upstream fix lands, the proxy rule can be removed and `system-404` deleted.
+
 ### Layout and direction
 
 - `<html lang={locale} dir={direction}>` is rendered by `src/app/[locale]/layout.tsx`.
@@ -174,10 +188,10 @@ NavaLayer/
 
 Fonts are self-hosted variable `woff2` files in `src/assets/fonts/` and loaded through `next/font/local` (optimized, preloaded, and layout-shift free). Because `next/font/local` bundles and fingerprints its files, the fonts intentionally live under `src/assets` rather than `public/fonts`; the `public/fonts` directory remains as a placeholder for any future static assets.
 
-| Locale | Body                       | Headings/Display           | Notes                                                          |
-| ------ | -------------------------- | -------------------------- | -------------------------------------------------------------- |
-| `en`   | Inter                      | Space Grotesk              | Tight negative tracking on display/headings                    |
-| `fa`   | Vazirmatn (arabic/latin)   | Estedad (arabic/latin)     | Letter-spacing reset to `0`, relaxed line-heights for Persian |
+| Locale | Body                     | Headings/Display       | Notes                                                         |
+| ------ | ------------------------ | ---------------------- | ------------------------------------------------------------- |
+| `en`   | Inter                    | Space Grotesk          | Tight negative tracking on display/headings                   |
+| `fa`   | Vazirmatn (arabic/latin) | Estedad (arabic/latin) | Letter-spacing reset to `0`, relaxed line-heights for Persian |
 
 CSS variables `--font-body` and `--font-heading` switch under `html[lang="fa"]`; `globals.css` also adapts leading and tracking variables per locale.
 
@@ -200,16 +214,16 @@ CSS variables `--font-body` and `--font-heading` switch under `html[lang="fa"]`;
 
 ### Brand tokens (`src/styles/globals.css`)
 
-| Token                    | Value     | Usage                               |
-| ------------------------ | --------- | ----------------------------------- |
-| `--color-background`     | `#0B0D12` | Page background                     |
-| `--color-surface`        | `#171B24` | Cards, navigation sheet, panels     |
-| `--color-surface-raised` | `#1D2330` | Elevated surfaces                   |
-| `--color-foreground`     | `#F4F4F0` | Primary text                        |
-| `--color-muted`          | `#9AA3B2` | Secondary text                      |
-| `--color-accent`         | `#C6F56A` | Primary actions, highlights         |
+| Token                      | Value     | Usage                             |
+| -------------------------- | --------- | --------------------------------- |
+| `--color-background`       | `#0B0D12` | Page background                   |
+| `--color-surface`          | `#171B24` | Cards, navigation sheet, panels   |
+| `--color-surface-raised`   | `#1D2330` | Elevated surfaces                 |
+| `--color-foreground`       | `#F4F4F0` | Primary text                      |
+| `--color-muted`            | `#9AA3B2` | Secondary text                    |
+| `--color-accent`           | `#C6F56A` | Primary actions, highlights       |
 | `--color-accent-secondary` | `#9C8BFF` | Secondary highlights and artwork  |
-| `--color-border`         | `#252B38` | Subtle dividers and card outlines   |
+| `--color-border`           | `#252B38` | Subtle dividers and card outlines |
 
 Tailwind v4 `@theme` also defines breakpoints, container widths (`max-w-page`, `max-w-prose`), radii (`rounded-card`, `rounded-panel`), shadows (`shadow-card`, `shadow-lift`, `shadow-glow`), and easings/durations. `tailwind-merge` is configured through `cn()` in `src/lib/utils.ts`.
 
@@ -289,3 +303,4 @@ pnpm test:e2e
 - Contact message delivery, spam protection, and server-side persistence are not implemented (frontend only by design).
 - Replace the placeholder domain `https://your-domain.example` via `NEXT_PUBLIC_SITE_URL`.
 - Additional languages can be added by extending `src/i18n/config.ts`, `messages/`, and `localeMeta`.
+- **Temporary 404 workaround:** `src/proxy.ts` + `src/app/[locale]/system-404` + `src/config/routes.ts` compensate for the Next.js 16.5 `notFound()` SSR bug described under [Unknown routes and 404 handling](#unknown-routes-and-404-handling). When adding a new page under `src/app/[locale]`, add its path to `staticRoutePaths` in `src/config/routes.ts` (or extend `isKnownLocalizedPath` for new dynamic routes) so the proxy recognizes it. Remove the workaround once the upstream fix is available.

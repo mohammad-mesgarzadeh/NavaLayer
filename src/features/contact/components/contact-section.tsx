@@ -57,7 +57,7 @@ export function ContactSection({ content }: ContactSectionProps) {
                 key={detail.id}
                 className="rounded-card border border-border bg-background/40 p-5"
               >
-                <dt className="type-caption text-muted/70">{detail.label}</dt>
+                <dt className="type-caption text-muted/80">{detail.label}</dt>
                 <dd className="mt-2">
                   <span className="type-body block font-medium text-foreground">
                     {detail.value}

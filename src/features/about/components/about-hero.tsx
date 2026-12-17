@@ -47,7 +47,7 @@ export function AboutHero({ content }: AboutHeroProps) {
             <span
               aria-hidden="true"
               dir="ltr"
-              className="type-caption hidden text-muted/60 tabular-nums sm:inline"
+              className="type-caption hidden text-muted/80 tabular-nums sm:inline"
             >
               N/L
             </span>

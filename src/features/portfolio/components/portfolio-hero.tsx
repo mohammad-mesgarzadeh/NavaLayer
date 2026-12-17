@@ -53,7 +53,7 @@ export async function PortfolioHero() {
             <span
               aria-hidden="true"
               dir="ltr"
-              className="type-caption hidden text-muted/60 tabular-nums sm:inline"
+              className="type-caption hidden text-muted/80 tabular-nums sm:inline"
             >
               {range}
             </span>
@@ -176,7 +176,7 @@ export async function PortfolioHero() {
                 aria-hidden="true"
                 className="absolute inset-x-0 bottom-0 z-20 flex h-14 items-center justify-between gap-3 border-t border-border/70 bg-background/70 px-5"
               >
-                <span dir="ltr" className="type-caption text-muted/60 tabular-nums">
+                <span dir="ltr" className="type-caption text-muted/80 tabular-nums">
                   {range}
                 </span>
                 <span className="flex items-center gap-2">

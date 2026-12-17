@@ -55,9 +55,21 @@ pnpm start
 
 ### Environment variables
 
-| Variable               | Required | Description                                                                                                                                    |
-| ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | No       | Public origin used for metadata, canonical URLs, sitemap, and robots. Falls back to `https://your-domain.example`. Invalid values are ignored. |
+| Variable               | Required | Description                                                                                                                                                           |
+| ---------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | No       | Public origin used for metadata, canonical URLs, sitemap, and robots. Falls back to `https://your-domain.example`. Invalid values and non-`http(s)` URLs are ignored. |
+
+### Security headers
+
+`next.config.ts` disables `X-Powered-By` and applies baseline headers to pages, 404 responses, and static assets:
+
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `Content-Security-Policy: frame-ancestors 'none'`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+
+Configure HSTS and any deployment-specific CSP at the hosting layer once the final HTTPS domain is confirmed.
 
 ### Scripts
 
@@ -84,10 +96,16 @@ pnpm start
 ```text
 NavaLayer/
 ├── e2e/                               # Playwright end-to-end tests
+│   ├── about.spec.ts
+│   ├── case-study.spec.ts
+│   ├── contact-page.spec.ts
 │   ├── contact.spec.ts
 │   ├── home.spec.ts
 │   ├── locale.spec.ts
-│   └── navigation.spec.ts
+│   ├── navigation.spec.ts
+│   ├── security.spec.ts
+│   ├── services.spec.ts
+│   └── work.spec.ts
 ├── messages/                          # Localized copy (identical key structure)
 │   ├── en.json
 │   └── fa.json
@@ -114,19 +132,28 @@ NavaLayer/
 │   ├── components/
 │   │   ├── layout/                    # Header, Footer
 │   │   ├── navigation/                # DesktopNav, MobileNav, LanguageSwitcher
-│   │   ├── shared/                    # Logo, Reveal, PageHeader, ProjectVisual, PlaceholderNotice
+│   │   ├── shared/                    # Logo, PageHeader, PlaceholderNotice, ProjectVisual, Reveal
 │   │   └── ui/                        # Button, IconButton, Container, Section, SectionHeading,
-│   │                                  # Badge, Card, Sheet, Input, Textarea, Select, Field
+│   │                                  # Badge, Card, Sheet, Input, Textarea, Select, Field, form-control
 │   ├── config/                        # site, navigation, motion tokens, known routes
 │   ├── data/                          # Projects, services, workflow, principles (structure + keys)
 │   ├── features/
 │   │   ├── home/components/           # HeroSection, HeroVisual, SelectedWorks, ServicesSection,
 │   │   │                              # WorkflowSection, AboutSection, ContactCTA
-│   │   ├── portfolio/components/      # ProjectCard, ProjectGrid, ProjectDetails
-│   │   ├── services/components/       # ServiceCard, ServicesGrid
-│   │   ├── about/components/          # PrinciplesGrid
+│   │   ├── portfolio/
+│   │   │   ├── components/            # PortfolioHero, PortfolioArchive, PortfolioGallery,
+│   │   │   │                          # ProjectCard(View), ProjectGrid, ProjectDetails, case-study/*
+│   │   │   └── lib/                   # Case-study content resolver
+│   │   ├── services/
+│   │   │   ├── components/            # ServicesHero(+Visual), ServicesOverview, ServicesDetails,
+│   │   │   │                          # ServicesProcess, ServicesStack, ServicesFaq, ServiceCard, ServicesGrid
+│   │   │   └── lib/                   # Services content resolver, service icons
+│   │   ├── about/
+│   │   │   ├── components/            # AboutHero(+Visual), AboutIntro, AboutSkills, AboutPrinciples,
+│   │   │   │                          # AboutTools, PrinciplesGrid
+│   │   │   └── lib/                   # About content resolver, about icons
 │   │   ├── errors/components/         # NotFoundContent
-│   │   └── contact/                   # ContactSection, ContactForm, Zod schema
+│   │   └── contact/                   # ContactHero(+Visual), ContactSection, ContactForm, schema, lib
 │   ├── hooks/                         # useActivePath
 │   ├── i18n/                          # config, routing, request, navigation
 │   ├── lib/                           # cn utility, fonts, metadata helpers
@@ -146,7 +173,8 @@ NavaLayer/
 
 ## Architecture Notes
 
-- **Server Components by default.** Only interactive pieces are client components: `Reveal`, `DesktopNav`, `MobileNav` (Sheet state), `LanguageSwitcher` (active pathname), `ContactForm`, and the shadcn `Sheet` primitives.
+- **Server Components by default.** Only interactive pieces are client components: `Reveal`, `DesktopNav`, `MobileNav` (Sheet state), `LanguageSwitcher` (active pathname and locale switch), `PortfolioGallery` (filtering and live result count), `ProjectGallery` (case-study lightbox), `ContactForm`, and the shadcn `Sheet` primitives.
+- **Progressive enhancement.** The Services FAQ uses native `<details>/<summary>` disclosure controls with no JavaScript requirement. Filters and the gallery lightbox enhance server-rendered content, and the Contact form remains readable and submit-safe without JavaScript.
 - **Feature-first organization.** Page composition lives in `src/app/[locale]/**`; reusable product sections live under `src/features/*/components`; generic primitives live under `src/components/ui`.
 - **Content model.** `src/data/*` holds typed structure (IDs, slugs, order, sample visual variants), while all human-readable copy lives in `messages/en.json` and `messages/fa.json`. Keys are kept in exact parity and typed via `src/types/next-intl.d.ts`.
 - **Feature modules.** Home sections compose portfolio, services, and about components, keeping page files thin and metadata-focused.
@@ -255,10 +283,10 @@ Placeholder items are visibly labeled in the UI (badges, notices, footer note, a
 Before launch:
 
 1. Set `NEXT_PUBLIC_SITE_URL` to the production domain.
-2. Replace `siteConfig.placeholderEmail` in `src/config/site.ts` and the corresponding `Contact.info.emailNote` / `Footer.placeholderNote` copy in both message files.
-3. Replace project entries in `src/data/projects.ts` and the `Projects.items.*` copy in both locales with real case studies; remove the `placeholderBadge` / placeholder notice UI or adapt it.
-4. Replace About biography/experience placeholder copy (`Pages.about.*`, `Home.about.*`) with verified facts only.
-5. Add real deliverables/copy for `Services.items.*` and `Workflow.items.*` as needed.
+2. Replace `siteConfig.placeholderEmail` in `src/config/site.ts` and the corresponding `Contact.info.*` (email badge/note, availability detail, placeholder note) and `Footer.placeholderNote` copy in both message files; configure `contactAlternatives` in `src/config/site.ts` only if real channels exist.
+3. Replace project entries in `src/data/projects.ts` and the `Projects.items.*` copy in both locales with real case studies (including verified screenshots/gallery data and external links); remove the `placeholderBadge` / placeholder notice UI or adapt it.
+4. Replace About biography/experience/portrait placeholder copy (`Pages.about.*`, `Home.about.*`) with verified facts only, and confirm or complete the About tool categories (the backend tools category is explicitly pending).
+5. Confirm or tailor `Services.items.*` and `Workflow.items.*` copy and deliverables for real engagements.
 6. Update `src/config/site.ts` Open Graph alt text and regenerate `public/images/og-image.png` with final branding if desired.
 7. Connect the contact form to a real backend (see below).
 
@@ -270,6 +298,7 @@ This repository intentionally contains **no backend, database, authentication, o
 
 - `src/features/contact/schema.ts` exports `contactFormSchema`, `projectTypeValues`, and `validateContactForm`. Field-level error codes are mapped to localized strings inside the form.
 - On valid submit, `ContactForm` displays a localized “front-end preview only” notice. It performs no network request.
+- The form uses `method="post"` so a JavaScript-disabled submission does not place name, email, or message values in the URL. Delivery is not implemented, so the preview still requires JavaScript.
 - When adding delivery later:
   1. Create a route handler (`src/app/api/contact/route.ts`) or a Server Action that re-validates the payload with the same Zod schema on the server.
   2. Add delivery (email provider, CRM, etc.) using server-only environment variables; never expose provider keys with `NEXT_PUBLIC_`.
@@ -281,12 +310,18 @@ This repository intentionally contains **no backend, database, authentication, o
 
 ## Testing
 
-Playwright tests live in `e2e/` and cover:
+Playwright tests live in `e2e/` (10 spec files, 64 tests) and cover:
 
 - **Homepage:** English/Persian rendering, `lang`/`dir` attributes, all core sections, metadata/canonical/hreflang/OG tags, and content visibility with JavaScript disabled.
 - **Navigation:** desktop active states, mobile Sheet drawer (open, navigate, close), Persian mobile navigation, footer navigation, and skip link.
 - **Locale & routes:** language switching with path preservation, root redirect, all localized main routes, project detail pages, localized 404 responses, sitemap, robots, and OG image.
-- **Contact form:** localized validation errors, successful preview notice, no non-GET requests on submit, and Persian/RTL form behavior.
+- **Services:** all sections and six-stage process, native FAQ keyboard toggling, localized metadata/anchors, no-JS and reduced-motion behavior, viewport containment, and RTL mirroring.
+- **Work:** derived filters, live result count, keyboard filtering, navigation to localized case studies, no-JS/reduced-motion behavior, and responsive RTL containment.
+- **Case study:** full/omitted section ordering and numbering, localized sections and metadata, accessible gallery lightbox with keyboard controls and focus restoration, localized 404 slugs, no-JS/reduced-motion behavior, and responsive containment.
+- **About:** all sections in order, localized metadata/anchors, navigation links, accessibility landmarks/labels, no-JS/reduced-motion behavior, and responsive RTL containment.
+- **Contact page:** hero/info/preview form rendering, validation errors/focus/live status, preview-only submission, localized metadata, no-JS/reduced-motion behavior, accessibility labels/landmarks, and responsive RTL containment.
+- **Contact form:** localized validation, preview notice, zero non-GET network requests, and Persian/RTL behavior.
+- **Security baseline:** response security headers on pages, 404s, and static assets; no-JS contact submissions stay out of the URL.
 
 ```bash
 pnpm exec playwright install chromium   # once per machine
@@ -299,8 +334,8 @@ pnpm test:e2e
 
 ## Known Scope / Remaining Tasks
 
-- Real project case studies, biography, contact email, and final copy must be supplied before launch.
-- Contact message delivery, spam protection, and server-side persistence are not implemented (frontend only by design).
-- Replace the placeholder domain `https://your-domain.example` via `NEXT_PUBLIC_SITE_URL`.
+- Real project case studies, biography, portrait, availability, contact email, and final copy must be supplied before launch.
+- Contact message delivery, spam protection, and server-side persistence are not implemented (frontend preview only by design).
+- Replace the placeholder domain `https://your-domain.example` via `NEXT_PUBLIC_SITE_URL`; configure HSTS at the hosting layer once HTTPS is confirmed.
 - Additional languages can be added by extending `src/i18n/config.ts`, `messages/`, and `localeMeta`.
 - **Temporary 404 workaround:** `src/proxy.ts` + `src/app/[locale]/system-404` + `src/config/routes.ts` compensate for the Next.js 16.5 `notFound()` SSR bug described under [Unknown routes and 404 handling](#unknown-routes-and-404-handling). When adding a new page under `src/app/[locale]`, add its path to `staticRoutePaths` in `src/config/routes.ts` (or extend `isKnownLocalizedPath` for new dynamic routes) so the proxy recognizes it. Remove the workaround once the upstream fix is available.

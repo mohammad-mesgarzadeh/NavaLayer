@@ -25,7 +25,7 @@ export async function ServiceCard({ service, variant = "compact", className }: S
           <div className="flex items-center gap-4 lg:col-span-3">
             <span
               aria-hidden="true"
-              className="type-caption text-muted/55 tabular-nums transition-colors duration-300 group-hover:text-accent"
+              className="type-caption text-muted/80 tabular-nums transition-colors duration-300 group-hover:text-accent"
             >
               {service.index}
             </span>

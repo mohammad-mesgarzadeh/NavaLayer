@@ -53,7 +53,7 @@ export function ServicesProcess({ content }: ServicesProcessProps) {
                   className="group relative grid grid-cols-[auto_1fr] gap-x-4 gap-y-4 border-b border-border py-6 sm:gap-x-6 lg:py-7"
                 >
                   <div className="flex items-center gap-3 sm:gap-4">
-                    <span aria-hidden="true" className="type-caption text-muted/50 tabular-nums">
+                    <span aria-hidden="true" className="type-caption text-muted/80 tabular-nums">
                       {step.index}
                     </span>
                     <span className="grid size-10 place-items-center rounded-full border border-border-strong bg-background/50 text-accent transition-[border-color,background-color,transform] duration-300 ease-editorial group-hover:border-accent/50 group-hover:bg-accent/10">

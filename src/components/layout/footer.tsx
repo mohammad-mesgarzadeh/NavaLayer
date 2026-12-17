@@ -32,12 +32,12 @@ export async function Footer() {
             <p className="type-body max-w-md text-muted">{t("tagline")}</p>
             <div aria-hidden="true" className="flex items-center gap-3 pt-1">
               <span className="h-px w-10 bg-accent" />
-              <span className="type-caption text-muted/60">N/L</span>
+              <span className="type-caption text-muted/80">N/L</span>
             </div>
           </div>
 
           <nav aria-label={tn("footerNavigation")} className="flex flex-col gap-5 lg:col-span-3">
-            <h2 className="type-caption text-muted/70">{t("navigationTitle")}</h2>
+            <h2 className="type-caption text-muted/80">{t("navigationTitle")}</h2>
             <ul className="flex flex-col gap-2.5">
               {mainNav.map((item) => (
                 <li key={item.key}>
@@ -57,9 +57,9 @@ export async function Footer() {
           </nav>
 
           <div className="flex flex-col gap-5 lg:col-span-4">
-            <h2 className="type-caption text-muted/70">{t("contactTitle")}</h2>
+            <h2 className="type-caption text-muted/80">{t("contactTitle")}</h2>
             <div className="flex flex-col gap-2">
-              <span className="type-caption text-muted/60">{t("emailLabel")}</span>
+              <span className="type-caption text-muted/80">{t("emailLabel")}</span>
               <a
                 href={`mailto:${siteConfig.placeholderEmail}`}
                 className="font-display text-lg font-medium break-all text-foreground underline decoration-border-strong decoration-1 underline-offset-[6px] transition-colors duration-200 hover:text-accent hover:decoration-accent sm:text-xl"
@@ -75,7 +75,7 @@ export async function Footer() {
             © {year} {siteConfig.name}. {t("rights")}
           </p>
           <p className="type-small max-w-md text-muted/80">{t("placeholderNote")}</p>
-          <p className="type-small text-muted/60">{t("builtWith")}</p>
+          <p className="type-small text-muted/80">{t("builtWith")}</p>
         </div>
       </Container>
     </footer>

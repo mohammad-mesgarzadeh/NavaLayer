@@ -77,7 +77,7 @@ export function MobileNav() {
                         aria-hidden="true"
                         className={cn(
                           "type-caption tabular-nums transition-colors duration-200",
-                          active ? "text-accent" : "text-muted/60 group-hover:text-foreground",
+                          active ? "text-accent" : "text-muted/80 group-hover:text-foreground",
                         )}
                       >
                         {String(index + 1).padStart(2, "0")}

@@ -52,7 +52,7 @@ export function AboutTools({ content }: AboutToolsProps) {
                   <span className="grid size-11 shrink-0 place-items-center rounded-full border border-border-strong bg-surface/60 text-accent">
                     <Icon aria-hidden="true" className="size-4" />
                   </span>
-                  <span aria-hidden="true" className="type-caption text-muted/50 tabular-nums">
+                  <span aria-hidden="true" className="type-caption text-muted/80 tabular-nums">
                     {category.index}
                   </span>
                 </div>

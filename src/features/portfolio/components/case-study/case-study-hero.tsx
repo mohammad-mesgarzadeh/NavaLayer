@@ -42,8 +42,8 @@ export function CaseStudyHero({ content }: CaseStudyHeroProps) {
               <Badge variant="accent">{content.placeholderBadge}</Badge>
             ) : null}
             <span aria-hidden="true" className="hidden h-px w-8 bg-border-strong sm:block" />
-            <span className="type-caption text-muted/70">{content.caseStudyLabel}</span>
-            <span dir="ltr" className="type-caption text-muted/60 tabular-nums">
+            <span className="type-caption text-muted/80">{content.caseStudyLabel}</span>
+            <span dir="ltr" className="type-caption text-muted/80 tabular-nums">
               {content.index}
             </span>
           </div>
@@ -83,12 +83,12 @@ export function CaseStudyHero({ content }: CaseStudyHeroProps) {
           <aside className="animate-enter lg:col-span-4 lg:border-s lg:border-border lg:ps-8">
             <dl className="flex flex-col gap-5">
               <div className="flex flex-col gap-1.5">
-                <dt className="type-caption text-muted/70">{content.categoryLabel}</dt>
+                <dt className="type-caption text-muted/80">{content.categoryLabel}</dt>
                 <dd className="type-body text-foreground/90">{content.category}</dd>
               </div>
               {content.year ? (
                 <div className="flex flex-col gap-1.5">
-                  <dt className="type-caption text-muted/70">{content.yearLabel}</dt>
+                  <dt className="type-caption text-muted/80">{content.yearLabel}</dt>
                   <dd dir="ltr" className="type-body text-start text-foreground/90 tabular-nums">
                     {content.year}
                   </dd>
@@ -97,7 +97,7 @@ export function CaseStudyHero({ content }: CaseStudyHeroProps) {
             </dl>
 
             <div className="mt-7 border-t border-border pt-6">
-              <h2 className="type-caption text-muted/70">{content.technologiesLabel}</h2>
+              <h2 className="type-caption text-muted/80">{content.technologiesLabel}</h2>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {content.technologies.map((item) => (
                   <li key={item}>
@@ -152,7 +152,7 @@ export function CaseStudyHero({ content }: CaseStudyHeroProps) {
               <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
               {content.visualCaption}
             </span>
-            <span className="type-caption text-muted/60">NavaLayer</span>
+            <span className="type-caption text-muted/80">NavaLayer</span>
           </figcaption>
         </figure>
       </Container>

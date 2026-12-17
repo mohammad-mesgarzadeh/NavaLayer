@@ -55,7 +55,7 @@ export function ServicesOverview({ content, services }: ServicesOverviewProps) {
                       <span className="grid size-11 shrink-0 place-items-center rounded-full border border-border-strong bg-surface/60 text-accent transition-[border-color,background-color,transform] duration-300 ease-editorial group-hover:-rotate-6 group-hover:border-accent/50 group-hover:bg-accent/10">
                         <Icon aria-hidden="true" className="size-4" />
                       </span>
-                      <span aria-hidden="true" className="type-caption text-muted/50 tabular-nums">
+                      <span aria-hidden="true" className="type-caption text-muted/80 tabular-nums">
                         {service.index}
                       </span>
                     </div>

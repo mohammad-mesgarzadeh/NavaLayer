@@ -7,7 +7,13 @@ import { z } from "zod";
  */
 const fallbackSiteUrl = "https://your-domain.example";
 
-const siteUrlSchema = z.string().url();
+const siteUrlSchema = z
+  .string()
+  .url()
+  .refine((value) => {
+    const { protocol } = new URL(value);
+    return protocol === "http:" || protocol === "https:";
+  });
 
 function resolveSiteUrl(): string {
   const parsed = siteUrlSchema.safeParse(process.env.NEXT_PUBLIC_SITE_URL);

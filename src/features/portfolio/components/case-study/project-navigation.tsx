@@ -34,7 +34,7 @@ function NavigationCard({ project, label, direction }: NavigationCardProps) {
       </span>
 
       <div className="relative flex items-center justify-between gap-4">
-        <span className="type-caption text-muted/70">{label}</span>
+        <span className="type-caption text-muted/80">{label}</span>
         <span
           aria-hidden="true"
           className="grid size-11 shrink-0 place-items-center rounded-full border border-border-strong text-foreground transition-[background-color,border-color,color] duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-background"
@@ -47,7 +47,7 @@ function NavigationCard({ project, label, direction }: NavigationCardProps) {
         <span className="type-h3 text-foreground transition-colors duration-300 ease-editorial group-hover:text-accent">
           {project.title}
         </span>
-        <span className="type-caption flex flex-wrap items-center gap-x-2 gap-y-1 text-muted/70">
+        <span className="type-caption flex flex-wrap items-center gap-x-2 gap-y-1 text-muted/80">
           <span>{project.category}</span>
           <span aria-hidden="true" className="size-1 rounded-full bg-border-strong" />
           <span dir="ltr" className="tabular-nums">

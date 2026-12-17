@@ -56,7 +56,7 @@ export function ServicesStack({ content }: ServicesStackProps) {
                   >
                     <Icon aria-hidden="true" className="size-4" />
                   </span>
-                  <span aria-hidden="true" className="type-caption text-muted/50 tabular-nums">
+                  <span aria-hidden="true" className="type-caption text-muted/80 tabular-nums">
                     {category.index}
                   </span>
                 </div>

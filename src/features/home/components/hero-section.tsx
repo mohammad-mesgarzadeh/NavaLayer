@@ -42,7 +42,7 @@ export async function HeroSection() {
             <span aria-hidden="true" className="hidden h-px flex-1 bg-border sm:block" />
             <span
               aria-hidden="true"
-              className="type-caption hidden text-muted/60 tabular-nums sm:inline"
+              className="type-caption hidden text-muted/80 tabular-nums sm:inline"
             >
               01 / 06
             </span>

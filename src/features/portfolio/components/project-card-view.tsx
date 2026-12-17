@@ -96,7 +96,7 @@ export function ProjectCardView({
           <div className="flex items-center gap-3 border-b border-border/70 pb-3">
             <p className="type-caption text-muted">{content.category}</p>
             {project.year ? (
-              <span className="type-caption text-muted/60 tabular-nums">{project.year}</span>
+              <span className="type-caption text-muted/80 tabular-nums">{project.year}</span>
             ) : null}
             <span
               aria-hidden="true"

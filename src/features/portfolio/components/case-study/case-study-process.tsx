@@ -31,7 +31,7 @@ export function CaseStudyProcess({ content }: CaseStudyProcessProps) {
               <span
                 aria-hidden="true"
                 dir="ltr"
-                className="type-caption pt-1.5 text-muted/60 tabular-nums transition-colors duration-300 group-hover:text-accent"
+                className="type-caption pt-1.5 text-muted/80 tabular-nums transition-colors duration-300 group-hover:text-accent"
               >
                 {stage.index}
               </span>

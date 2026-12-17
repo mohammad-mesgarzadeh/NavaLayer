@@ -167,7 +167,7 @@ export function ProjectGallery({ items, labels }: ProjectGalleryProps) {
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="type-caption text-muted/70">{activeItem.kindLabel}</span>
+                      <span className="type-caption text-muted/80">{activeItem.kindLabel}</span>
                       {activeItem.placeholder ? (
                         <Badge variant="secondary">{labels.placeholderLabel}</Badge>
                       ) : null}
@@ -212,7 +212,7 @@ export function ProjectGallery({ items, labels }: ProjectGalleryProps) {
                 <div className="mt-4 flex items-center justify-between gap-4">
                   <span
                     dir="ltr"
-                    className="type-caption text-muted/60 tabular-nums"
+                    className="type-caption text-muted/80 tabular-nums"
                     aria-hidden="true"
                   >
                     {String(activeIndex + 1).padStart(2, "0")} /{" "}

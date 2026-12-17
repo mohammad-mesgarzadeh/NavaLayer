@@ -35,7 +35,7 @@ function ListBlock({
 }) {
   return (
     <div>
-      <h4 className="type-caption text-muted/70">{title}</h4>
+      <h4 className="type-caption text-muted/80">{title}</h4>
       <ul className="mt-4 flex flex-col gap-3">
         {items.map((item) => (
           <li key={item} className="type-small flex items-start gap-3 text-foreground/85">
@@ -74,7 +74,7 @@ function ServiceDetailChapter({ content, service, position }: ServiceDetailChapt
           <div className="grid gap-x-8 gap-y-10 lg:grid-cols-12 lg:gap-x-10">
             <div className={cn("lg:col-span-4", alternate && "lg:order-2")}>
               <div className="flex items-center justify-between gap-4">
-                <span className="type-caption text-muted/50 tabular-nums" dir="ltr">
+                <span className="type-caption text-muted/80 tabular-nums" dir="ltr">
                   {service.index}
                 </span>
                 <span
@@ -132,7 +132,7 @@ function ServiceDetailChapter({ content, service, position }: ServiceDetailChapt
 
               {hasDeliverables ? (
                 <div className="border-t border-border pt-6">
-                  <h4 className="type-caption text-muted/70">{content.deliverablesTitle}</h4>
+                  <h4 className="type-caption text-muted/80">{content.deliverablesTitle}</h4>
                   <ul className="mt-4 grid gap-3 sm:grid-cols-3">
                     {service.deliverables?.map((item) => (
                       <li
@@ -149,7 +149,7 @@ function ServiceDetailChapter({ content, service, position }: ServiceDetailChapt
 
               {hasTechnologies ? (
                 <div className="border-t border-border pt-6">
-                  <h4 className="type-caption text-muted/70">{content.technologiesTitle}</h4>
+                  <h4 className="type-caption text-muted/80">{content.technologiesTitle}</h4>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {service.technologies?.map((technology) => (
                       <li key={technology}>

@@ -29,7 +29,7 @@ export function CaseStudyOverview({ content }: CaseStudyOverviewProps) {
           </div>
 
           <div className="mt-10 max-w-2xl">
-            <h3 className="type-caption text-muted/70">{approach.title}</h3>
+            <h3 className="type-caption text-muted/80">{approach.title}</h3>
             <p className="type-body mt-3 text-muted">{approach.body}</p>
           </div>
 
@@ -45,7 +45,7 @@ export function CaseStudyOverview({ content }: CaseStudyOverviewProps) {
                     <span
                       aria-hidden="true"
                       dir="ltr"
-                      className="type-caption pt-1 text-muted/60 tabular-nums"
+                      className="type-caption pt-1 text-muted/80 tabular-nums"
                     >
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -59,7 +59,7 @@ export function CaseStudyOverview({ content }: CaseStudyOverviewProps) {
 
         <aside className="flex flex-col gap-8 self-start lg:col-span-5 lg:border-s lg:border-border lg:ps-8">
           <div>
-            <h3 className="type-caption text-muted/70">{scope.title}</h3>
+            <h3 className="type-caption text-muted/80">{scope.title}</h3>
             <ul className="mt-4 flex flex-col gap-3">
               {scope.items.map((item) => (
                 <li key={item} className="type-body flex items-start gap-3 text-foreground/85">
@@ -75,7 +75,7 @@ export function CaseStudyOverview({ content }: CaseStudyOverviewProps) {
 
           {role ? (
             <div className="border-t border-border pt-6">
-              <h3 className="type-caption text-muted/70">{role.title}</h3>
+              <h3 className="type-caption text-muted/80">{role.title}</h3>
               <p className="type-body mt-3 text-muted">{role.body}</p>
             </div>
           ) : null}

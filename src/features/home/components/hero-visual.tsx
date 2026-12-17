@@ -120,7 +120,7 @@ export function HeroVisual({ eyebrow, caption, ariaLabel }: HeroVisualProps) {
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-border/70 bg-background/70 px-5 py-4"
         >
-          <span className="type-caption text-muted/60 tabular-nums">01 — 04</span>
+          <span className="type-caption text-muted/80 tabular-nums">01 — 04</span>
           <span className="flex items-center gap-2">
             <span className="h-px w-10 bg-border-strong" />
             <span className="size-1.5 rounded-full bg-accent" />

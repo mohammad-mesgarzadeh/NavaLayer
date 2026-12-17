@@ -39,7 +39,7 @@ export function ServicesFaq({ content }: ServicesFaqProps) {
                 <span className="flex items-start gap-4 sm:items-center sm:gap-5">
                   <span
                     aria-hidden="true"
-                    className="type-caption mt-1 text-muted/50 tabular-nums sm:mt-0"
+                    className="type-caption mt-1 text-muted/80 tabular-nums sm:mt-0"
                   >
                     {item.index}
                   </span>

@@ -42,7 +42,7 @@ export function SectionHeading({
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
             {index ? (
-              <span aria-hidden="true" className="type-caption text-muted/60 tabular-nums">
+              <span aria-hidden="true" className="type-caption text-muted/80 tabular-nums">
                 {index}
               </span>
             ) : null}

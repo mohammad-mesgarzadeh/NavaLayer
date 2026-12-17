@@ -72,7 +72,7 @@ export function CaseStudyChallenge({ content }: CaseStudyChallengeProps) {
         <div className="mt-12 grid gap-10 sm:mt-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="border-s-2 border-accent/60 ps-5 sm:ps-7">
-              <h3 className="type-caption text-muted/70">{content.problemLabel}</h3>
+              <h3 className="type-caption text-muted/80">{content.problemLabel}</h3>
               <p className="type-statement mt-4 text-foreground">{problem}</p>
             </div>
           </div>

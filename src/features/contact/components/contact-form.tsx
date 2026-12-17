@@ -144,6 +144,7 @@ export function ContactForm() {
       ref={formRef}
       id="contact-form"
       data-state={phase}
+      method="post"
       aria-busy={isChecking}
       noValidate
       onSubmit={handleSubmit}

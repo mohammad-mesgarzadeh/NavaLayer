@@ -148,7 +148,7 @@ export function ServicesHeroVisual({
           aria-hidden="true"
           className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-border/70 bg-background/70 px-4 py-3 sm:px-5 sm:py-4"
         >
-          <span dir="ltr" className="type-caption text-muted/60 tabular-nums">
+          <span dir="ltr" className="type-caption text-muted/80 tabular-nums">
             {range}
           </span>
           <span className="flex items-center gap-2">

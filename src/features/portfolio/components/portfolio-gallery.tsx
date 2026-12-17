@@ -99,7 +99,7 @@ export function PortfolioGallery() {
       <div className="mt-10 border-y border-border py-4 sm:mt-12">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <span className="type-caption hidden text-muted/60 lg:inline">
+            <span className="type-caption hidden text-muted/80 lg:inline">
               {t("filters.label")}
             </span>
             <div
@@ -130,7 +130,7 @@ export function PortfolioGallery() {
                       aria-hidden="true"
                       className={cn(
                         "type-caption text-[0.6875rem] tabular-nums",
-                        active ? "text-background/70" : "text-muted/60",
+                        active ? "text-background/70" : "text-muted/80",
                       )}
                     >
                       {String(countForFilter).padStart(2, "0")}

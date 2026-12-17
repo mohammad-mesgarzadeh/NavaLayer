@@ -108,34 +108,279 @@
         "title": "Placeholder Project 01",
         "category": "Web Design · Placeholder",
         "summary": "A placeholder slot for a premium marketing website. Replace this copy with a real project narrative.",
+        "heroVisualAlt": "Abstract geometric placeholder artwork for Placeholder Project 01 — not a real project screenshot.",
         "overview": "This is placeholder content used to validate the layout of a project case study. It does not describe a real client, outcome, or deliverable.",
         "approach": "Use this space to explain the problem, the design direction, and the engineering decisions behind a future project.",
-        "scope": ["Art direction", "Responsive web design", "Frontend build"]
+        "objectives": [
+          "Clarify the primary message and page hierarchy before visual design begins.",
+          "Shape a responsive layout system that keeps content readable on every screen.",
+          "Define reusable visual rules so future pages stay consistent."
+        ],
+        "scope": ["Art direction", "Responsive web design", "Frontend build"],
+        "role": "Art direction, responsive page design, and frontend implementation — sample responsibilities shown for layout validation.",
+        "challenge": {
+          "problem": "Sample challenge statement — explain why the existing experience needed a new direction and what the project had to solve.",
+          "userNeeds": [
+            "Understand the offering quickly without scanning dense copy.",
+            "Move confidently from first impression to a clear next step.",
+            "Read comfortably across desktop and mobile screens."
+          ],
+          "constraints": [
+            "Keep the content structure flexible for future updates.",
+            "Preserve accessibility and clear focus states across interactions.",
+            "Stay within a lightweight, maintainable frontend stack."
+          ],
+          "mainChallenges": [
+            "Balancing editorial expression with fast, legible navigation.",
+            "Turning placeholder sections into a reusable page system."
+          ]
+        },
+        "designProcess": {
+          "stages": {
+            "research": {
+              "title": "Research",
+              "body": "Sample discovery notes — map the audience, content priorities, and visual references before committing to a direction."
+            },
+            "information-architecture": {
+              "title": "Information architecture",
+              "body": "Sample structure — group sections into a clear narrative so visitors move from context to capability to contact."
+            },
+            "wireframes": {
+              "title": "Wireframes",
+              "body": "Sample wireframes — test hierarchy, spacing, and responsive breakpoints before applying visual detail."
+            },
+            "ui-design": {
+              "title": "UI design",
+              "body": "Sample interface direction — pair expressive typography with restrained surfaces, accent color, and clear states."
+            },
+            "design-decisions": {
+              "title": "Design decisions",
+              "body": "Sample decision log — record trade-offs between visual ambition, readability, and implementation effort."
+            }
+          }
+        },
+        "developmentProcess": {
+          "stages": {
+            "component-strategy": {
+              "title": "Component strategy",
+              "body": "Sample build note — split layout, navigation, and content blocks into reusable components with clear responsibilities."
+            },
+            "responsive-implementation": {
+              "title": "Responsive implementation",
+              "body": "Sample responsive plan — set type, spacing, and grid behavior per breakpoint while keeping right-to-left layouts logical."
+            },
+            "technology-choices": {
+              "title": "Technology choices",
+              "body": "Sample stack rationale — choose tools for accessibility, performance, and long-term maintainability."
+            }
+          }
+        },
+        "gallery": {
+          "intro": "Abstract compositions replace real screenshots in this placeholder study. Every frame comes from the NavaLayer visual system.",
+          "items": {
+            "web-desktop": {
+              "title": "Desktop composition",
+              "caption": "Abstract desktop layout placeholder — not a real screenshot.",
+              "alt": "Abstract layered desktop layout placeholder for Placeholder Project 01."
+            },
+            "web-mobile": {
+              "title": "Mobile reading flow",
+              "caption": "Abstract mobile layout placeholder — not a real screenshot.",
+              "alt": "Abstract mobile layout placeholder for Placeholder Project 01."
+            },
+            "web-detail": {
+              "title": "Section detail",
+              "caption": "Abstract UI detail placeholder — not a real screenshot.",
+              "alt": "Abstract interface detail placeholder for Placeholder Project 01."
+            },
+            "web-system": {
+              "title": "Visual system",
+              "caption": "Abstract design-system placeholder — not a real screenshot.",
+              "alt": "Abstract visual-system placeholder for Placeholder Project 01."
+            }
+          }
+        },
+        "finalResult": {
+          "deliverables": ["Art direction", "Responsive web design", "Frontend build"]
+        }
       },
       "placeholder-02": {
         "title": "Placeholder Project 02",
         "category": "UI/UX Design · Placeholder",
         "summary": "A placeholder slot for a product interface and design system case study. Replace this copy with real work.",
+        "heroVisualAlt": "Abstract geometric placeholder artwork for Placeholder Project 02 — not a real project screenshot.",
         "overview": "This placeholder entry demonstrates how a UI/UX case study will be structured. No real product, client, or result is represented.",
         "approach": "Describe the research, user flows, interface decisions, and system thinking that shaped a future product.",
-        "scope": ["User flows", "Interactive prototype", "Design system foundations"]
+        "objectives": [
+          "Clarify the core user journey before adding interface detail.",
+          "Define repeatable interface patterns that keep product surfaces consistent.",
+          "Document states and components so design and engineering share one language."
+        ],
+        "scope": ["User flows", "Interactive prototype", "Design system foundations"],
+        "role": "Product discovery, user flows, interface design, and design-system foundations — sample responsibilities shown for layout validation.",
+        "challenge": {
+          "problem": "Sample challenge statement — describe the product problem, the audience, and why the current flow was hard to use.",
+          "userNeeds": [
+            "Find key actions without guessing where to look.",
+            "Understand status and feedback at every step.",
+            "Move through flows comfortably on touch and keyboard."
+          ],
+          "constraints": [
+            "Keep component behavior predictable across product areas.",
+            "Support localized, right-to-left interfaces from the start.",
+            "Balance visual polish with clear information density."
+          ],
+          "mainChallenges": [
+            "Turning disconnected screens into one coherent system.",
+            "Keeping patterns consistent while product needs evolve."
+          ]
+        },
+        "designProcess": {
+          "stages": {
+            "research": {
+              "title": "Research",
+              "body": "Sample research notes — summarize interviews, task observations, and open questions before framing the interface."
+            },
+            "information-architecture": {
+              "title": "Information architecture",
+              "body": "Sample information architecture — map objects, navigation, and user flows so the product structure is easy to reason about."
+            },
+            "wireframes": {
+              "title": "Wireframes",
+              "body": "Sample wireframes — explore flow variants and states at low fidelity before locking the visual system."
+            },
+            "ui-design": {
+              "title": "UI design",
+              "body": "Sample UI design — define typography, spacing, color roles, and component states together."
+            },
+            "design-decisions": {
+              "title": "Design decisions",
+              "body": "Sample decision log — explain why key patterns were chosen and how they resolve user needs."
+            }
+          }
+        },
+        "gallery": {
+          "intro": "Abstract compositions replace real screenshots in this placeholder study. Every frame comes from the NavaLayer visual system.",
+          "items": {
+            "ux-desktop": {
+              "title": "Product dashboard",
+              "caption": "Abstract desktop interface placeholder — not a real screenshot.",
+              "alt": "Abstract desktop interface placeholder for Placeholder Project 02."
+            },
+            "ux-mobile": {
+              "title": "Mobile task flow",
+              "caption": "Abstract mobile interface placeholder — not a real screenshot.",
+              "alt": "Abstract mobile interface placeholder for Placeholder Project 02."
+            },
+            "ux-flows": {
+              "title": "Flow detail",
+              "caption": "Abstract flow detail placeholder — not a real screenshot.",
+              "alt": "Abstract interaction detail placeholder for Placeholder Project 02."
+            },
+            "ux-system": {
+              "title": "Design system",
+              "caption": "Abstract design-system placeholder — not a real screenshot.",
+              "alt": "Abstract design-system placeholder for Placeholder Project 02."
+            }
+          }
+        },
+        "finalResult": {
+          "deliverables": ["User flows", "Interactive prototype", "Design system foundations"]
+        }
       },
       "placeholder-03": {
         "title": "Placeholder Project 03",
         "category": "Frontend Development · Placeholder",
         "summary": "A placeholder slot for a performance-focused web application. Replace this copy with a real engineering story.",
+        "heroVisualAlt": "Abstract geometric placeholder artwork for Placeholder Project 03 — not a real project screenshot.",
         "overview": "This placeholder entry validates the layout for frontend engineering case studies. It does not reference a real build, metric, or client.",
         "approach": "Use this section to cover component architecture, accessibility, motion, and performance decisions.",
+        "objectives": [
+          "Ship accessible, responsive interfaces that behave consistently across viewports.",
+          "Structure components so new sections can be added without duplicating logic.",
+          "Keep the interaction layer fast, predictable, and easy to test."
+        ],
         "scope": [
           "Component architecture",
           "Responsive & RTL layouts",
           "Accessibility and performance"
-        ]
+        ],
+        "role": "Component architecture, responsive implementation, accessibility, and motion — sample responsibilities shown for layout validation.",
+        "challenge": {
+          "problem": "Sample challenge statement — explain the frontend constraints, interaction needs, and technical risks behind the build.",
+          "userNeeds": [
+            "Use every interaction with a keyboard, pointer, or touch screen.",
+            "Read and navigate comfortably in both left-to-right and right-to-left layouts.",
+            "Receive clear feedback without waiting on heavy interface work."
+          ],
+          "constraints": [
+            "Keep components composable as the page system grows.",
+            "Protect accessibility while adding motion and state changes.",
+            "Avoid unnecessary dependencies in the frontend stack."
+          ]
+        },
+        "developmentProcess": {
+          "stages": {
+            "frontend-architecture": {
+              "title": "Frontend architecture",
+              "body": "Sample architecture note — separate content, presentation, and routing concerns so the application stays easy to navigate and extend."
+            },
+            "component-strategy": {
+              "title": "Component strategy",
+              "body": "Sample component strategy — define composable primitives with explicit props and shared visual rules."
+            },
+            "responsive-implementation": {
+              "title": "Responsive implementation",
+              "body": "Sample responsive implementation — use fluid type, logical properties, and tested breakpoints to support LTR and RTL layouts."
+            },
+            "technology-choices": {
+              "title": "Technology choices",
+              "body": "Sample technology rationale — choose libraries that reduce custom code while supporting accessibility and performance."
+            },
+            "technical-decisions": {
+              "title": "Technical decisions",
+              "body": "Sample technical decision log — capture trade-offs, constraints, and follow-up checks for future contributors."
+            }
+          }
+        },
+        "gallery": {
+          "intro": "Abstract compositions replace real screenshots in this placeholder study. Every frame comes from the NavaLayer visual system.",
+          "items": {
+            "fe-desktop": {
+              "title": "Application shell",
+              "caption": "Abstract desktop application placeholder — not a real screenshot.",
+              "alt": "Abstract desktop application placeholder for Placeholder Project 03."
+            },
+            "fe-mobile": {
+              "title": "Responsive navigation",
+              "caption": "Abstract mobile navigation placeholder — not a real screenshot.",
+              "alt": "Abstract mobile navigation placeholder for Placeholder Project 03."
+            },
+            "fe-component": {
+              "title": "Component detail",
+              "caption": "Abstract component detail placeholder — not a real screenshot.",
+              "alt": "Abstract component detail placeholder for Placeholder Project 03."
+            },
+            "fe-system": {
+              "title": "Design tokens",
+              "caption": "Abstract design-token placeholder — not a real screenshot.",
+              "alt": "Abstract design-token placeholder for Placeholder Project 03."
+            }
+          }
+        },
+        "finalResult": {
+          "deliverables": [
+            "Component architecture",
+            "Responsive & RTL layouts",
+            "Accessibility and performance"
+          ]
+        }
       },
       "placeholder-04": {
         "title": "Placeholder Project 04",
         "category": "Full-Stack Development · Placeholder",
         "summary": "A placeholder slot for a full-stack product or platform. Replace this copy with a real software project.",
+        "heroVisualAlt": "Abstract geometric placeholder artwork for Placeholder Project 04 — not a real project screenshot.",
         "overview": "This placeholder entry shows how a software engineering case study will read. No real system, client, or outcome is represented.",
         "approach": "Explain the technical constraints, architecture, integrations, and trade-offs behind a future project.",
         "scope": ["API and data modeling", "Full-stack implementation", "Testing and tooling"]
@@ -143,13 +388,81 @@
     },
     "detail": {
       "placeholderNotice": "Placeholder case study — this page exists to demonstrate the project layout. No real client, result, or testimonial is represented.",
-      "overviewTitle": "Overview",
-      "approachTitle": "Approach",
-      "scopeTitle": "Sample scope",
+      "caseStudyLabel": "Case study",
+      "meta": {
+        "category": "Category",
+        "status": "Status",
+        "year": "Year"
+      },
       "stackTitle": "Sample stack",
-      "categoryLabel": "Category",
-      "indexLabel": "Project",
-      "nextProjectLabel": "Next project"
+      "technologiesTitle": "Technologies",
+      "placeholderVisualCaption": "Abstract placeholder visual — not a real project screenshot.",
+      "visualCaption": "Abstract artwork from the NavaLayer visual system.",
+      "overview": {
+        "eyebrow": "Project overview",
+        "title": "Overview",
+        "description": "Context, scope, and responsibilities for this project.",
+        "approachTitle": "Approach",
+        "objectivesTitle": "Sample objectives",
+        "scopeTitle": "Sample scope",
+        "roleTitle": "Sample role",
+        "incompleteNotice": "Challenge, process, gallery, and result sections are not published for this project yet."
+      },
+      "challenge": {
+        "eyebrow": "Problem framing",
+        "title": "The challenge",
+        "description": "The problem, user needs, and constraints that shaped the direction.",
+        "problemLabel": "Problem",
+        "userNeedsLabel": "User needs",
+        "constraintsLabel": "Constraints",
+        "mainChallengesLabel": "Main challenges"
+      },
+      "designProcess": {
+        "eyebrow": "Method & craft",
+        "title": "Design process",
+        "description": "How open questions became a deliberate interface direction.",
+        "listLabel": "Design process stages"
+      },
+      "developmentProcess": {
+        "eyebrow": "Engineering & decisions",
+        "title": "Development process",
+        "description": "How the interface direction became resilient, accessible front-end code.",
+        "listLabel": "Development process stages"
+      },
+      "gallery": {
+        "eyebrow": "Visual tour",
+        "title": "Project gallery",
+        "description": "Desktop, mobile, detail, and design-system views from the project presentation.",
+        "placeholderLabel": "Abstract placeholder",
+        "placeholderNotice": "Every visual in this gallery is an abstract placeholder from the NavaLayer visual system — not a real screenshot of the project.",
+        "kindLabels": {
+          "desktop": "Desktop preview",
+          "mobile": "Mobile preview",
+          "detail": "UI detail",
+          "design-system": "Design system"
+        },
+        "openLabel": "Open larger view",
+        "closeLabel": "Close",
+        "previousLabel": "Previous image",
+        "nextLabel": "Next image"
+      },
+      "result": {
+        "eyebrow": "Deliverables & outcomes",
+        "title": "Final result",
+        "description": "What the project produced, with only verified links and outcomes published.",
+        "deliverablesTitle": "Deliverables",
+        "sampleDeliverablesTitle": "Sample deliverables",
+        "outcomesTitle": "Confirmed outcomes",
+        "externalLabel": "Visit project",
+        "placeholderEmptyNotice": "No live project link, verified outcomes, client results, or performance metrics are published for this placeholder case study.",
+        "emptyNotice": "No external project link or confirmed outcomes are published for this project yet."
+      },
+      "navigation": {
+        "ariaLabel": "Project navigation",
+        "eyebrow": "Keep exploring",
+        "previousLabel": "Previous project",
+        "nextLabel": "Next project"
+      }
     }
   },
   "Services": {

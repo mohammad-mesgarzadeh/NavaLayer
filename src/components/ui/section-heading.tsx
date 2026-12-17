@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 export interface SectionHeadingProps {
@@ -6,6 +7,8 @@ export interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
   description?: string;
+  /** Optional disclosure pill rendered beside the eyebrow (e.g. sample content). */
+  badge?: string;
   align?: "start" | "center";
   as?: "h1" | "h2" | "h3";
   id?: string;
@@ -19,6 +22,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
+  badge,
   align = "start",
   as: Heading = "h2",
   id,
@@ -35,15 +39,22 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          {index ? (
-            <span aria-hidden="true" className="type-caption text-muted/60 tabular-nums">
-              {index}
-            </span>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            {index ? (
+              <span aria-hidden="true" className="type-caption text-muted/60 tabular-nums">
+                {index}
+              </span>
+            ) : null}
+            <span aria-hidden="true" className="h-px w-8 bg-accent/70" />
+            <span className="type-eyebrow text-accent">{eyebrow}</span>
+          </p>
+          {badge ? (
+            <Badge variant="muted" className="border-border-strong bg-transparent">
+              {badge}
+            </Badge>
           ) : null}
-          <span aria-hidden="true" className="h-px w-8 bg-accent/70" />
-          <span className="type-eyebrow text-accent">{eyebrow}</span>
-        </p>
+        </div>
       ) : null}
       <Heading id={id} className={cn("type-h2 text-foreground", titleClassName)}>
         {title}

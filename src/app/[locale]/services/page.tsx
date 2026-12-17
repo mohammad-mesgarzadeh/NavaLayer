@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { PageHeader } from "@/components/shared/page-header";
-import { Section } from "@/components/ui/section";
-import { services } from "@/data/services";
 import { ContactCTA } from "@/features/home/components/contact-cta";
-import { ServicesGrid } from "@/features/services/components/services-grid";
+import { ServicesDetails } from "@/features/services/components/services-details";
+import { ServicesFaq } from "@/features/services/components/services-faq";
+import { ServicesHero } from "@/features/services/components/services-hero";
+import { ServicesOverview } from "@/features/services/components/services-overview";
+import { ServicesProcess } from "@/features/services/components/services-process";
+import { ServicesStack } from "@/features/services/components/services-stack";
+import { getServicesPageContent } from "@/features/services/lib/services-content";
 import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,17 +24,17 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ServicesPage() {
-  const t = await getTranslations("Pages.services");
+  const content = await getServicesPageContent();
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
-
-      <Section>
-        <ServicesGrid services={services} variant="detailed" />
-      </Section>
-
-      <ContactCTA />
+      <ServicesHero content={content.hero} count={content.services.length} />
+      <ServicesOverview content={content.overview} services={content.services} />
+      <ServicesDetails content={content.details} services={content.services} />
+      <ServicesProcess content={content.process} />
+      <ServicesStack content={content.stack} />
+      <ServicesFaq content={content.faq} />
+      <ContactCTA index="06" showSecondary={false} />
     </>
   );
 }

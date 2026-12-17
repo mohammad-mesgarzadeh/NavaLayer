@@ -1,26 +1,10 @@
-import {
-  ArrowRight,
-  Boxes,
-  Check,
-  CodeXml,
-  LayoutTemplate,
-  Palette,
-  Server,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import type { Service, ServiceId } from "@/data/services";
+import type { Service } from "@/data/services";
+import { serviceIcons } from "@/features/services/lib/service-icons";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
-
-const serviceIcons: Record<ServiceId, LucideIcon> = {
-  "web-design": LayoutTemplate,
-  "ui-ux-design": Palette,
-  "frontend-development": CodeXml,
-  "backend-development": Server,
-  "software-engineering": Boxes,
-};
 
 interface ServiceCardProps {
   service: Service;

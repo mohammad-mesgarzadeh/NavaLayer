@@ -8,11 +8,13 @@ import { Section } from "@/components/ui/section";
 import { Link } from "@/i18n/navigation";
 
 interface ContactCTAProps {
-  /** Optional decorative section numeral used on the homepage. */
+  /** Optional decorative section numeral used on inner pages. */
   index?: string;
+  /** Hide the secondary services link on the Services page itself. */
+  showSecondary?: boolean;
 }
 
-export async function ContactCTA({ index }: ContactCTAProps) {
+export async function ContactCTA({ index, showSecondary = true }: ContactCTAProps) {
   const t = await getTranslations("Home");
 
   return (
@@ -67,15 +69,17 @@ export async function ContactCTA({ index }: ContactCTAProps) {
                   />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="w-full justify-between">
-                <Link href="/services">
-                  {t("contactCta.secondaryCta")}
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                  />
-                </Link>
-              </Button>
+              {showSecondary ? (
+                <Button asChild size="lg" variant="outline" className="w-full justify-between">
+                  <Link href="/services">
+                    {t("contactCta.secondaryCta")}
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="transition-transform duration-300 ease-editorial group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
+                    />
+                  </Link>
+                </Button>
+              ) : null}
             </div>
           </div>
         </Reveal>

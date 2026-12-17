@@ -474,7 +474,18 @@
           "Art direction & visual language",
           "Responsive page layouts",
           "Design handoff or implementation"
-        ]
+        ],
+        "problems": [
+          "A website that feels outdated or disconnected from the quality of the work behind it.",
+          "Pages that are hard to scan, navigate, or adapt to real content.",
+          "An inconsistent visual language across desktop and mobile."
+        ],
+        "scope": [
+          "Visual direction and page-level composition",
+          "Responsive layout system for key templates",
+          "Design handoff or front-end implementation"
+        ],
+        "technologies": ["Figma", "Design Tokens"]
       },
       "ui-ux-design": {
         "title": "UI/UX Design",
@@ -483,7 +494,18 @@
           "User flows & wireframes",
           "Interface design & prototypes",
           "Reusable design system foundations"
-        ]
+        ],
+        "problems": [
+          "Complex flows that leave users unsure about the next step.",
+          "Interfaces with weak hierarchy or inconsistent patterns.",
+          "Design decisions that are hard to reuse as the product grows."
+        ],
+        "scope": [
+          "Information architecture and task flows",
+          "Interface states, interactions, and edge cases",
+          "Component patterns and usage rules"
+        ],
+        "technologies": ["Figma", "Design Systems"]
       },
       "frontend-development": {
         "title": "Frontend Development",
@@ -492,7 +514,18 @@
           "Component architecture",
           "Responsive & RTL-ready layouts",
           "Accessibility and performance passes"
-        ]
+        ],
+        "problems": [
+          "Interfaces that break, lag, or drift from the approved design.",
+          "Layouts that become difficult to maintain or extend over time.",
+          "Accessibility and RTL behavior treated as an afterthought."
+        ],
+        "scope": [
+          "Front-end architecture for the agreed templates",
+          "Responsive and bilingual layout implementation",
+          "Accessibility, performance, and interaction checks"
+        ],
+        "technologies": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
       },
       "backend-development": {
         "title": "Backend Development",
@@ -501,6 +534,16 @@
           "API and data modeling",
           "Validation and error handling",
           "Integration-ready architecture"
+        ],
+        "problems": [
+          "Data and business rules that need a dependable server-side structure.",
+          "APIs that are hard to validate, extend, or connect to a frontend.",
+          "Backend decisions made without a clear picture of project requirements."
+        ],
+        "scope": [
+          "Backend requirements assessment and data modeling",
+          "API and integration design",
+          "Server-side implementation and handoff notes"
         ]
       },
       "software-engineering": {
@@ -510,7 +553,18 @@
           "Technical planning & architecture",
           "Full-stack implementation",
           "Testing, tooling, and maintainability"
-        ]
+        ],
+        "problems": [
+          "Design, frontend, and backend decisions moving in different directions.",
+          "Features that are hard to test, document, or hand over.",
+          "Tooling and architecture that do not fit the project's actual stage."
+        ],
+        "scope": [
+          "Technical planning and architecture across the product",
+          "Coordination between design, interface, and server work",
+          "Testing strategy, tooling, and maintainability review"
+        ],
+        "technologies": ["TypeScript", "React", "Next.js"]
       }
     },
     "detail": {
@@ -573,7 +627,124 @@
     "services": {
       "eyebrow": "Capabilities",
       "title": "Services that connect design and engineering.",
-      "description": "Choose a single discipline or combine them into an end-to-end engagement. Every service is shaped around the goals of the project."
+      "description": "Choose a single discipline or combine them into an end-to-end engagement. Every service is shaped around the goals of the project.",
+      "hero": {
+        "headlineLine1": "Digital experiences.",
+        "headlineLine2": "Designed with purpose.",
+        "primaryCta": "Start a project",
+        "secondaryCta": "Explore services",
+        "visual": {
+          "eyebrow": "Service layers",
+          "caption": "An abstract view of capabilities that work as one system.",
+          "ariaLabel": "Abstract layered diagram representing NavaLayer's design and engineering services.",
+          "layers": ["Direction", "Interface", "Engineering"]
+        }
+      },
+      "overview": {
+        "eyebrow": "Service overview",
+        "title": "Choose one discipline, or connect the full system.",
+        "description": "Every service can stand alone or work alongside the others, depending on the goals and stage of the project.",
+        "linkLabel": "Explore service"
+      },
+      "details": {
+        "eyebrow": "Service details",
+        "title": "A closer look at each capability.",
+        "description": "Problems addressed, scope, deliverables, and relevant tools for each service — shaped around the brief rather than a fixed package.",
+        "problemsTitle": "Problems addressed",
+        "scopeTitle": "Scope of work",
+        "deliverablesTitle": "What's included",
+        "technologiesTitle": "Relevant technologies"
+      },
+      "process": {
+        "eyebrow": "Process",
+        "title": "A clear path from discovery to delivery.",
+        "description": "A clear, collaborative path from first conversation to final handoff, adapted to the scope of each project.",
+        "listLabel": "Project process stages",
+        "items": {
+          "discovery": {
+            "title": "Discovery",
+            "description": "Clarify goals, audience, content, and constraints before proposing a direction."
+          },
+          "strategy": {
+            "title": "Strategy & Planning",
+            "description": "Define scope, priorities, and the right mix of design and engineering."
+          },
+          "design": {
+            "title": "UI/UX Design",
+            "description": "Shape structure, visual language, and interaction flows around real content."
+          },
+          "development": {
+            "title": "Development",
+            "description": "Build responsive, accessible interfaces and, when needed, backend foundations."
+          },
+          "testing": {
+            "title": "Testing & Optimization",
+            "description": "Review behavior across devices, refine interactions, and check accessibility and performance."
+          },
+          "delivery": {
+            "title": "Delivery",
+            "description": "Prepare agreed deliverables, handoff notes, and a clear path to launch."
+          }
+        }
+      },
+      "stack": {
+        "eyebrow": "Technology stack",
+        "title": "Tools chosen for the job, not for show.",
+        "description": "The stack stays lean and practical. Each category is adapted to the project's real needs.",
+        "categories": {
+          "frontend": {
+            "title": "Frontend",
+            "description": "Accessible, responsive interfaces with typed, maintainable components.",
+            "items": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
+          },
+          "design": {
+            "title": "Design",
+            "description": "Structure, visual language, and prototypes grounded in real content.",
+            "items": ["Figma", "UI/UX Design"]
+          },
+          "backend": {
+            "title": "Backend",
+            "description": "Defined only after the project's data and integration needs are clear.",
+            "pendingLabel": "To be finalized based on project requirements."
+          }
+        },
+        "note": "Not every technology is used in every project. Tooling is selected during planning based on scope, requirements, and maintainability."
+      },
+      "faq": {
+        "eyebrow": "FAQ",
+        "title": "Questions worth asking before we start.",
+        "description": "Straight answers about how engagements work. Project-specific details are discussed and agreed before work begins.",
+        "items": {
+          "workflow": {
+            "question": "How does a project usually begin?",
+            "answer": "It starts with a discovery conversation about your goals, audience, content, and constraints. From there, the scope and next steps are defined before design or code begins."
+          },
+          "scope": {
+            "question": "Can a project focus on just one service?",
+            "answer": "Yes. An engagement can focus on a single discipline — such as web design, UI/UX design, or frontend development — or combine several within one scope."
+          },
+          "responsive": {
+            "question": "Are layouts designed for mobile and tablet too?",
+            "answer": "Yes. Desktop, tablet, and mobile layouts are considered together as part of the design and implementation, not as a separate pass."
+          },
+          "languages": {
+            "question": "Do you work in both English and Persian?",
+            "answer": "Yes. NavaLayer works in English and Persian, with localized content and layouts that respect left-to-right and right-to-left reading direction."
+          },
+          "revisions": {
+            "question": "How is feedback handled?",
+            "answer": "Feedback is gathered and reviewed together. Changes that sit outside the original scope are discussed before further work is scheduled."
+          },
+          "backend": {
+            "question": "When is backend development needed?",
+            "answer": "Backend work is scoped when a project needs server-side logic, data storage, authentication, or integrations. The tools are selected around those requirements during planning."
+          },
+          "delivery": {
+            "question": "What does delivery look like?",
+            "answer": "Delivery is defined in the project scope. Depending on the engagement, the handoff may include design files, source code, or documentation to help you continue after launch."
+          }
+        }
+      }
     },
     "about": {
       "eyebrow": "About NavaLayer",

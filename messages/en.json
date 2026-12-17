@@ -748,18 +748,158 @@
     },
     "about": {
       "eyebrow": "About NavaLayer",
-      "title": "Design with intent. Build with care.",
-      "intro": "NavaLayer is a personal creative developer portfolio built around a simple belief: thoughtful design and solid engineering belong together. The practice moves between visual direction, interface design, and production code.",
-      "placeholderNote": "Biography, experience history, and personal details are placeholders until final copy is provided. No experience, awards, or client claims are represented here.",
-      "principlesTitle": "Working principles",
-      "capabilitiesTitle": "Capabilities",
-      "capabilitiesDescription": "Web design, UI/UX, frontend, backend, and software engineering — available individually or as a complete product cycle.",
-      "capabilitiesCta": "Explore services"
+      "hero": {
+        "titleLine1": "Design with intent.",
+        "titleLine2": "Build with care.",
+        "positioning": "A bilingual creative practice where design thinking meets engineering discipline.",
+        "description": "NavaLayer is a personal creative portfolio built around a simple belief: thoughtful design and solid engineering belong together. The practice moves between visual direction, interface design, and production code.",
+        "primaryCta": "Start a conversation",
+        "secondaryCta": "Meet the practice",
+        "placeholderNote": "Editable placeholder: name, portrait, biography, experience history, and personal credentials have not been finalized and are not invented here.",
+        "visual": {
+          "eyebrow": "Profile placeholder",
+          "caption": "An abstract view of the practice layers — no real portrait or credentials are represented.",
+          "ariaLabel": "Abstract layered identity card representing NavaLayer's practice placeholder.",
+          "layers": ["Design thinking", "Interface craft", "Production code", "Bilingual systems"]
+        }
+      },
+      "intro": {
+        "eyebrow": "Personal introduction",
+        "title": "A practice built across layers.",
+        "description": "The four notes below frame who this practice is for and how it works. Personal specifics remain editable placeholders until final copy is supplied.",
+        "note": "Editable placeholder: replace these notes with a confirmed first-person biography, background, and focus. No years of experience, clients, or achievements are claimed.",
+        "items": {
+          "who": {
+            "title": "Who I am",
+            "description": "NavaLayer is a personal creative practice working where visual design, interface thinking, and front-end engineering overlap. A full biography will be added here once confirmed."
+          },
+          "what": {
+            "title": "What I do",
+            "description": "I shape responsive websites, product interfaces, and dependable front-end systems — connecting design decisions with production-ready implementation."
+          },
+          "approach": {
+            "title": "My approach",
+            "description": "Start with clarity, design in reusable systems, and build with care so the result stays understandable for both visitors and the people maintaining it."
+          },
+          "focus": {
+            "title": "What I focus on",
+            "description": "Bilingual English and Persian experiences, accessible interaction, thoughtful motion, and layouts that stay composed across devices."
+          }
+        }
+      },
+      "skills": {
+        "eyebrow": "Skills & expertise",
+        "title": "Capabilities across the product.",
+        "description": "Five connected disciplines — shown as scopes of work, without proficiency scores, rankings, or invented experience.",
+        "note": "Editable placeholder: capability descriptions summarize the services already defined on this site. No percentage ratings or years of experience are shown.",
+        "categories": {
+          "ui-ux-design": {
+            "title": "UI/UX Design",
+            "description": "Product interfaces and design systems that keep complex flows calm, coherent, and easy to follow.",
+            "items": [
+              "User flows & wireframes",
+              "Interface states & prototypes",
+              "Reusable design system foundations"
+            ]
+          },
+          "frontend-development": {
+            "title": "Frontend Development",
+            "description": "Accessible, responsive interfaces built with typed components and maintainable front-end architecture.",
+            "items": [
+              "Component architecture",
+              "Responsive & RTL-ready layouts",
+              "Accessibility and performance passes"
+            ]
+          },
+          "backend-development": {
+            "title": "Backend Development",
+            "description": "Server-side structure and API scope shaped around the requirements of the project.",
+            "items": [
+              "Backend requirements assessment",
+              "API and integration design",
+              "Validation and error handling"
+            ]
+          },
+          "creative-development": {
+            "title": "Creative Development",
+            "description": "Interaction and motion details that add character without getting in the way of clarity.",
+            "items": [
+              "Purposeful interface motion",
+              "Reduced-motion fallbacks",
+              "Responsive visual experiments"
+            ]
+          },
+          "software-engineering": {
+            "title": "Software Engineering",
+            "description": "End-to-end technical planning that connects design, frontend, and server work into one dependable system.",
+            "items": [
+              "Technical planning & architecture",
+              "Testing and quality workflows",
+              "Documentation and handoff notes"
+            ]
+          }
+        }
+      },
+      "principles": {
+        "eyebrow": "Working principles",
+        "title": "How decisions are made.",
+        "description": "Six working principles keep design and engineering moving in the same direction — without claiming experience or outcomes that are not yet documented."
+      },
+      "tools": {
+        "eyebrow": "Tools & technologies",
+        "title": "A stack limited to what is confirmed.",
+        "description": "Only tools and technologies already present in this project are listed. Missing categories stay clearly marked as editable placeholders.",
+        "note": "This list is intentionally conservative: no additional tools, platforms, or backend technologies are claimed until they are confirmed.",
+        "categories": {
+          "design": {
+            "title": "Design",
+            "description": "Interface exploration, visual systems, and implementation handoff.",
+            "items": ["Figma", "Design Tokens"]
+          },
+          "frontend": {
+            "title": "Frontend",
+            "description": "Typed components, routing, and responsive styling used in this site.",
+            "items": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
+          },
+          "interaction": {
+            "title": "Interaction",
+            "description": "Motion primitives and direction-aware interface behavior.",
+            "items": ["Motion", "CSS logical properties"]
+          },
+          "quality": {
+            "title": "Quality",
+            "description": "Schema validation, end-to-end testing, and code quality checks.",
+            "items": ["Zod", "Playwright", "ESLint"]
+          },
+          "backend": {
+            "title": "Backend",
+            "description": "Server-side delivery choices depend on confirmed project requirements.",
+            "pendingLabel": "Editable placeholder: backend tools and platforms are not confirmed yet."
+          }
+        }
+      }
     },
     "contact": {
       "eyebrow": "Contact",
-      "title": "Let's start with a clear conversation.",
-      "description": "Share the context, goals, and rough scope of your project. The form below is a front-end preview and is not connected to a backend yet."
+      "hero": {
+        "headline": "Have a Project in Mind?",
+        "statement": "Let's start with a clear conversation.",
+        "description": "Share what you are building, who it serves, and where you are starting from. A short, thoughtful brief is enough to begin the conversation.",
+        "previewBadge": "Front-end preview only",
+        "primaryCta": "Share your project brief",
+        "secondaryCta": "What to include",
+        "visual": {
+          "eyebrow": "Project brief preview",
+          "caption": "An abstract preview of the conversation starters below — no message is sent from this page.",
+          "ariaLabel": "Abstract project brief visual representing a contact form preview.",
+          "layers": [
+            "Project context",
+            "Audience & goals",
+            "Timeline & scope",
+            "Links & references"
+          ]
+        }
+      }
     }
   },
   "About": {
@@ -771,6 +911,14 @@
       "craft": {
         "title": "Craft in the details",
         "description": "Typography, spacing, motion, and code quality are treated as part of the same design decision."
+      },
+      "maintainability": {
+        "title": "Maintainable by design",
+        "description": "Structures, components, and content should stay easy to understand, extend, and hand over as a project grows."
+      },
+      "performance": {
+        "title": "Fast and focused",
+        "description": "Pages should load with restraint and respond smoothly, without decorative weight getting in the way of clarity."
       },
       "accessibility": {
         "title": "Accessible by default",
@@ -784,7 +932,11 @@
   },
   "Contact": {
     "info": {
+      "eyebrow": "Contact information",
+      "title": "A direct place to start.",
+      "description": "Use the configured contact address below or prepare a short brief with the form. Details marked as placeholders will be replaced before launch.",
       "emailTitle": "Email",
+      "emailBadge": "Placeholder address",
       "emailNote": "Placeholder contact detail — replace with the real address before launch.",
       "nextStepsTitle": "What to include",
       "nextSteps": [
@@ -792,16 +944,30 @@
         "Who it is for",
         "Timeline and rough scope",
         "Links or references"
-      ]
+      ],
+      "detailItems": {
+        "languages": {
+          "label": "Languages",
+          "value": "English & Persian",
+          "note": "Both LTR and RTL layouts are supported."
+        },
+        "availability": {
+          "label": "Availability",
+          "value": "Editable placeholder",
+          "note": "Current availability and response times have not been confirmed yet."
+        }
+      },
+      "placeholderNote": "Editable placeholder: contact details come from src/config/site.ts. Replace the placeholder email, availability, and any alternative channels before launch.",
+      "alternativesTitle": "Contact alternatives"
     },
     "form": {
       "title": "Project inquiry",
       "description": "A front-end preview of the contact form. Validation is ready; message delivery will be connected in the backend phase.",
-      "name": "Name",
-      "namePlaceholder": "Your name",
+      "name": "Full Name",
+      "namePlaceholder": "Your full name",
       "email": "Email",
       "emailPlaceholder": "you@example.com",
-      "projectType": "Project type",
+      "projectType": "Project Type",
       "projectTypePlaceholder": "Select a project type",
       "projectTypes": {
         "website": "Website",
@@ -809,17 +975,31 @@
         "design": "Design & UI/UX",
         "other": "Something else"
       },
-      "message": "Message",
-      "messagePlaceholder": "A few lines about your project, goals, and timing.",
+      "budgetRange": "Budget Range (optional)",
+      "budgetRangePlaceholder": "Select a rough range (optional)",
+      "budgetRangeHint": "Optional — choose a rough range or leave it blank.",
+      "budgetRanges": {
+        "under-2k": "Under $2,000",
+        "2k-5k": "$2,000 – $5,000",
+        "5k-10k": "$5,000 – $10,000",
+        "10k-plus": "$10,000+",
+        "not-sure": "Not sure yet"
+      },
+      "message": "Project Details",
+      "messagePlaceholder": "A few lines about your project, goals, scope, and timing.",
       "submit": "Send message",
-      "requiredHint": "All fields are required.",
+      "checking": "Checking preview…",
+      "checkingStatus": "Checking your details locally — nothing is being sent.",
+      "requiredHint": "Fields marked * are required. Budget Range is optional.",
       "previewNote": "Front-end preview only — no message is sent or stored yet.",
       "previewNotice": "Front-end preview only — no message was sent or stored. Backend delivery will be connected in a later phase.",
+      "privacyNote": "Privacy: this preview runs entirely in your browser. Your details are not transmitted or saved.",
       "validation": {
         "nameMin": "Please enter your name (at least 2 characters).",
         "nameMax": "Name must be 80 characters or fewer.",
         "emailInvalid": "Please enter a valid email address.",
         "projectTypeRequired": "Please select a project type.",
+        "budgetRangeInvalid": "Please choose one of the listed budget ranges or leave it blank.",
         "messageMin": "Please add a little more detail (at least 20 characters).",
         "messageMax": "Message must be 2000 characters or fewer.",
         "generic": "Please check this field."

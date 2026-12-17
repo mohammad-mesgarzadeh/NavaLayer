@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { PageHeader } from "@/components/shared/page-header";
+import { ContactHero } from "@/features/contact/components/contact-hero";
 import { ContactSection } from "@/features/contact/components/contact-section";
+import { getContactPageContent } from "@/features/contact/lib/contact-content";
 import { buildMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,12 +19,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContactPage() {
-  const t = await getTranslations("Pages.contact");
+  const content = await getContactPageContent();
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
-      <ContactSection />
+      <ContactHero content={content.hero} />
+      <ContactSection content={content.info} />
     </>
   );
 }

@@ -4,14 +4,23 @@ export const projectTypeValues = ["website", "product", "design", "other"] as co
 
 export type ProjectType = (typeof projectTypeValues)[number];
 
+export const budgetRangeValues = ["under-2k", "2k-5k", "5k-10k", "10k-plus", "not-sure"] as const;
+
+export type BudgetRange = (typeof budgetRangeValues)[number];
+
 /**
  * Contact form validation schema. Error messages are stable keys that the form
  * maps to localized strings from the `Contact.form.validation` namespace.
+ * Budget Range is optional; project type, name, email, and details are required.
  */
 export const contactFormSchema = z.object({
   name: z.string().trim().min(2, "nameMin").max(80, "nameMax"),
   email: z.string().trim().min(1, "emailInvalid").pipe(z.email("emailInvalid")),
   projectType: z.enum(projectTypeValues, { error: "projectTypeRequired" }),
+  budgetRange: z
+    .enum(budgetRangeValues, { error: "budgetRangeInvalid" })
+    .or(z.literal(""))
+    .optional(),
   message: z.string().trim().min(20, "messageMin").max(2000, "messageMax"),
 });
 
@@ -19,7 +28,13 @@ export type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 export type ContactFormErrors = Partial<Record<keyof ContactFormValues, string>>;
 
-export const contactFormFieldNames = ["name", "email", "projectType", "message"] as const;
+export const contactFormFieldNames = [
+  "name",
+  "email",
+  "projectType",
+  "budgetRange",
+  "message",
+] as const;
 
 export type ContactFormFieldName = (typeof contactFormFieldNames)[number];
 

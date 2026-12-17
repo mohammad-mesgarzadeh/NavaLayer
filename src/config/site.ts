@@ -14,12 +14,27 @@ function resolveSiteUrl(): string {
   return parsed.success ? parsed.data.replace(/\/+$/, "") : fallbackSiteUrl;
 }
 
+export interface ContactAlternative {
+  id: string;
+  label: string;
+  href: string;
+  description?: string;
+}
+
+/**
+ * Optional alternative contact channels (e.g. a confirmed profile or booking
+ * link). Kept empty until real destinations exist; the Contact page renders an
+ * alternatives block only when entries are configured here.
+ */
+const contactAlternatives: readonly ContactAlternative[] = [];
+
 export const siteConfig = {
   name: "NavaLayer",
   slogan: "Design Beyond Pixels.",
   url: resolveSiteUrl(),
   /** PLACEHOLDER contact address — replace before launch. */
   placeholderEmail: "hello@navalayer.example",
+  contactAlternatives,
   ogImage: "/images/og-image.png",
   ogImageAlt: "NavaLayer — Design Beyond Pixels.",
 } as const;

@@ -30,9 +30,9 @@ test.describe("Contact form (front-end preview)", () => {
 
     await page.getByLabel(/Name/).fill("Test Person");
     await page.getByLabel(/Email/).fill("not-an-email");
-    await page.getByLabel(/Project type/).selectOption("website");
+    await page.getByLabel(/Project Type/).selectOption("website");
     await page
-      .getByLabel(/Message/)
+      .getByLabel(/Project Details/)
       .fill("A placeholder message with enough detail to pass validation.");
     await page.getByRole("button", { name: "Send message" }).click();
 

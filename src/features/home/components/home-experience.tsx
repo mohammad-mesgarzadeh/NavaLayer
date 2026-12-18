@@ -27,9 +27,6 @@ export function HomeExperience({ children, chapters, navigationLabel }: HomeExpe
     const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-home-chapter]"));
     const links = Array.from(root.querySelectorAll<HTMLAnchorElement>("[data-chapter-link]"));
     const visible = new Set<HTMLElement>();
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const animations = new Set<Animation>();
-    const revealed = new WeakSet<HTMLElement>();
 
     const updateChapter = () => {
       const focusLine = window.innerHeight * 0.4;
@@ -71,51 +68,12 @@ export function HomeExperience({ children, chapters, navigationLabel }: HomeExpe
       sections.forEach((section) => observer.observe(section));
     };
 
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const element = entry.target as HTMLElement;
-          revealObserver.unobserve(element);
-          if (revealed.has(element)) continue;
-          revealed.add(element);
-          // No CSS hides content: no-JS, unsupported browsers, and interrupted
-          // animations retain the complete page in its natural state.
-          if (media.matches || typeof element.animate !== "function") continue;
-          const delay = Math.min(Number(element.dataset.homeDelay) || 0, 160);
-          const animation = element.animate(
-            [
-              { opacity: 0.45, transform: "translateY(18px)" },
-              { opacity: 1, transform: "translateY(0)" },
-            ],
-            { duration: 650, delay, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
-          );
-          animations.add(animation);
-          animation.onfinish = () => animations.delete(animation);
-        }
-      },
-      { threshold: 0.08 },
-    );
-
-    const stopMotion = () => {
-      if (!media.matches) return;
-      for (const animation of animations) animation.cancel();
-      animations.clear();
-    };
-
     observeChapters();
     window.addEventListener("resize", observeChapters);
-    root.querySelectorAll<HTMLElement>("[data-home-reveal]").forEach((element) => {
-      revealObserver.observe(element);
-    });
-    media.addEventListener("change", stopMotion);
 
     return () => {
       chapterObserver?.disconnect();
-      revealObserver.disconnect();
-      media.removeEventListener("change", stopMotion);
       window.removeEventListener("resize", observeChapters);
-      for (const animation of animations) animation.cancel();
     };
   }, [chapters]);
 

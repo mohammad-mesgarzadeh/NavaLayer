@@ -38,36 +38,55 @@ export async function ServicesSection() {
               <span />
               <span />
               <span />
+              <span className="home-service-focus">
+                {services.map((service) => (
+                  <span key={service.id}>{service.index}</span>
+                ))}
+              </span>
               <i>+</i>
             </div>
           </div>
-          <ol className="home-service-list">
-            {services.map((service, index) => (
-              <li
-                key={service.id}
-                data-service={service.id}
-                data-home-reveal
-                data-home-delay={index * 30}
-              >
-                <Link
-                  href={`/services#service-${service.id}`}
-                  className="home-service-row"
-                  aria-labelledby={`home-service-${service.id}`}
+          <div className="home-service-stage">
+            <span className="home-service-progress" aria-hidden="true">
+              <span className="home-service-progress-fill" />
+            </span>
+            <ol className="home-service-list">
+              {services.map((service, index) => (
+                <li
+                  key={service.id}
+                  data-service={service.id}
+                  data-home-reveal
+                  data-home-delay={index * 30}
                 >
-                  <span className="home-service-index home-service-index-motion" aria-hidden="true">
-                    {service.index}
-                  </span>
-                  <div className="home-service-content home-service-copy-motion">
-                    <h3 id={`home-service-${service.id}`}>{ts(`items.${service.id}.title`)}</h3>
-                    <p>{ts(`items.${service.id}.description`)}</p>
-                  </div>
-                  <span className="home-service-arrow">
-                    <ArrowUpRight aria-hidden="true" className="home-directional-arrow" size={23} />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+                  <span className="home-service-active-bar" aria-hidden="true" />
+                  <Link
+                    href={`/services#service-${service.id}`}
+                    className="home-service-row"
+                    aria-labelledby={`home-service-${service.id}`}
+                  >
+                    <span
+                      className="home-service-index home-service-index-motion"
+                      aria-hidden="true"
+                    >
+                      {service.index}
+                    </span>
+                    <div className="home-service-content home-service-copy-motion">
+                      <h3 id={`home-service-${service.id}`}>{ts(`items.${service.id}.title`)}</h3>
+                      <p>{ts(`items.${service.id}.description`)}</p>
+                    </div>
+                    <span className="home-service-arrow">
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        className="home-directional-arrow"
+                        size={23}
+                      />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+            <div className="home-scene-runway home-services-runway" aria-hidden="true" />
+          </div>
         </div>
       </Container>
     </section>

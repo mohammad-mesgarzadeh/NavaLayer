@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
+import { createHomeMotion } from "../home-motion";
+
 export interface HomeChapter {
   id: string;
   label: string;
@@ -115,6 +117,12 @@ export function HomeExperience({ children, chapters, navigationLabel }: HomeExpe
       window.removeEventListener("resize", observeChapters);
       for (const animation of animations) animation.cancel();
     };
+  }, [chapters]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || chapters.length === 0) return;
+    return createHomeMotion(root);
   }, [chapters]);
 
   return (

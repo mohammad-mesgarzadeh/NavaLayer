@@ -17,6 +17,8 @@ export async function HomeContactSection() {
       className="home-section home-contact"
       aria-labelledby="contact-cta-title"
     >
+      <div className="home-scene-atmosphere home-atmosphere-contact" aria-hidden="true" />
+      <div className="home-scene-bridge" data-home-bridge="workflow" aria-hidden="true" />
       <Container className="home-container">
         <ChapterHeading index="06" eyebrow={t("contact")}>
           <span className="home-contact-mark" aria-hidden="true">

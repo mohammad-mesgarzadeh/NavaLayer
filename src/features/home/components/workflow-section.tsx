@@ -16,6 +16,8 @@ export async function WorkflowSection() {
       className="home-section home-process"
       aria-labelledby="workflow-title"
     >
+      <div className="home-scene-atmosphere home-atmosphere-process" aria-hidden="true" />
+      <div className="home-scene-bridge" data-home-bridge="selected-works" aria-hidden="true" />
       <Container className="home-container">
         <ChapterHeading index="05" eyebrow={t("workflow.eyebrow")} />
         <div className="home-process-heading" data-home-reveal>
@@ -27,6 +29,8 @@ export async function WorkflowSection() {
         </div>
         <div className="home-process-track">
           <span className="home-process-line" aria-hidden="true" />
+          <span className="home-process-fill" aria-hidden="true" />
+          <span className="home-process-mobile-fill" aria-hidden="true" />
           <ol>
             {workflowSteps.map((step, index) => (
               <li key={step.id} data-home-reveal data-home-delay={index * 50}>

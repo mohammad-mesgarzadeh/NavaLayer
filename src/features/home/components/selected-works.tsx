@@ -20,6 +20,8 @@ export async function SelectedWorks() {
       className="home-section home-work"
       aria-labelledby="selected-works-title"
     >
+      <div className="home-scene-atmosphere home-atmosphere-work" aria-hidden="true" />
+      <div className="home-scene-bridge" data-home-bridge="services" aria-hidden="true" />
       <Container className="home-container">
         <ChapterHeading index="04" eyebrow={t("selectedWorks.eyebrow")}>
           <Link href="/work" className="home-text-link">
@@ -51,7 +53,11 @@ export async function SelectedWorks() {
                   aria-label={`${tc("viewProject")} — ${title}`}
                 >
                   <div className="home-project-preview">
-                    <ProjectVisual variant={project.visual} accent={project.accent} />
+                    <div className="home-project-art-mask">
+                      <div className="home-project-art-motion">
+                        <ProjectVisual variant={project.visual} accent={project.accent} />
+                      </div>
+                    </div>
                     <span className="home-project-topline" aria-hidden="true">
                       <span>N/L — {project.index}</span>
                       <span>↗</span>
